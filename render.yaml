@@ -1,0 +1,17 @@
+# Render Blueprint: deploy the REAL Python + RAG backend on the free tier.
+# Why Render: GitHub/Cloudflare Pages serve static files only, so the Python
+# pipeline (correlation, hybrid RAG, ticket store) cannot run there. Render
+# runs the actual server process for free.
+# Free-tier facts: service sleeps after ~15 min idle, first request then
+# takes ~1 min to wake; 750 instance-hours/month included.
+# No dependencies to install (stdlib only), so the build step is a no-op.
+# Render injects $PORT; src/aiops/server.py reads it (see resolve_port).
+services:
+  - type: web
+    name: telecom-rag-aiops
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: PYTHONPATH=src python3 -m aiops.server
+    healthCheckPath: /api/health
+    autoDeploy: true

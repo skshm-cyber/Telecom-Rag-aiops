@@ -3,12 +3,15 @@
 Why: the two-interface demo must run the REAL Python pipeline (embeddings,
 hybrid RAG, explanation), not only mirrored JS. FastAPI would add dependency
 weight for three endpoints; stdlib keeps Docker tiny and viva-proof.
-Endpoints: GET / (app), GET /api/burst?count=5&seed=7, GET /api/single,
-GET /api/tickets (persistent queue), POST /api/assign {ticket_number}
-(idempotent, persisted to data/ticket_queue.json via store.py).
+Endpoints: GET / (app), GET /api/health, GET /api/burst?count=5&seed=7,
+GET /api/single, GET /api/tickets (persistent queue),
+POST /api/assign {ticket_number} (idempotent, persisted to
+data/ticket_queue.json via store.py).
 Run: PYTHONPATH=src python3 -m aiops.server [port]
+Port resolution: $PORT (set by Render/cloud hosts) > argv > 8080.
 """
 import json
+import os
 import sys
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -79,9 +82,21 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"ticket": asdict(ticket)})
 
 
+def resolve_port() -> int:
+    """Cloud hosts (Render) assign the port via $PORT; honour it first.
+
+    Local runs keep working: explicit argv port, else default 8080.
+    Without this, Render's health check would probe $PORT while the
+    server listened elsewhere and the deploy would be marked failed.
+    """
+    if os.environ.get("PORT"):
+        return int(os.environ["PORT"])
+    return int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+
+
 def main() -> None:
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
-    print(f"Serving http://localhost:{port}  (Ctrl-C to stop)")
+    port = resolve_port()
+    print(f"Serving http://0.0.0.0:{port}  (Ctrl-C to stop)", flush=True)
     HTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 

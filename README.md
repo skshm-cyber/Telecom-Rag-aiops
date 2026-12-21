@@ -12,17 +12,25 @@ All data is **synthetic** (real operator alarm dumps are confidential). The doma
 knowledge — alarm catalogue, team mapping, runbooks — comes from 4+ years of telecom
 core operations (MSC, MME, PGW, HLR, IMS, 5G AMF/SMF/UPF).
 
-## Live demo (free hosting)
+## Deployment (free)
 
-**▶ https://skshm-cyber.github.io/Telecom-Rag-aiops/**
+**Real Python + RAG backend — Render free tier.** `render.yaml` in this repo is
+a Render Blueprint: connect this repo in Render (New → Blueprint) and it
+deploys `telecom-rag-aiops` running the actual server
+(`PYTHONPATH=src python3 -m aiops.server`, stdlib only, no build step).
+Render injects `$PORT`, which the server reads; health check is `/api/health`.
+Every push to `main` auto-deploys. Free-tier limits: the service sleeps after
+~15 minutes idle (first request then takes ~1 minute to wake) and includes
+750 instance-hours/month. On Render, alarms → correlation → hybrid RAG over
+the runbooks → auto-ticket all execute server-side in Python.
 
-Hosted free on GitHub Pages. Pages serves static files only, so the hosted demo
-runs the self-contained JavaScript mirror of the pipeline (same catalogue,
-correlation, triage, RAG citations and ticket logic, no server needed). The full
-Python API (`src/aiops/server.py`) cannot run on Pages — run it locally or via
-Docker as below. Cloudflare Pages would work the same way for this static demo;
-GitHub Pages was chosen because the repo already lives on GitHub, so every push
-to `main` redeploys automatically at zero cost.
+**Static mirror — GitHub Pages: ▶ https://skshm-cyber.github.io/Telecom-Rag-aiops/**
+
+Pages serves static files only, so that hosted demo runs the self-contained
+JavaScript mirror of the pipeline (same catalogue, correlation, triage, RAG
+citations and ticket logic, no server needed) — instant to open, never sleeps.
+Use Pages for a quick look, Render for the real backend. Cloudflare Pages
+would work the same way as GitHub Pages for the static mirror.
 
 ## Quick start
 
