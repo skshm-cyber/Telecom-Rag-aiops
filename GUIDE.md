@@ -57,8 +57,9 @@ and confidence is low. The system abstains instead of inventing a cause.
 - **hard_scenarios.json** — 8 ambiguous/conflicting cases where correct
   behaviour is abstaining on root cause (plus 2 clear controls).
   *Helps:* proves the system knows when it doesn't know. Currently 8/8.
-- **runbooks/** — 11 SOP documents covering all 27 alarm codes, written in
-  our own words. *Helps:* the knowledge RAG retrieves and cites.
+- **runbooks/** — 11 full SOP documents (401 lines, 35-38 each: symptoms,
+  impact, first checks, decision points, escalation, closure) covering
+  all 27 alarm codes, written in our own words. *Helps:* the knowledge RAG retrieves and cites.
   *Without them:* explanations have no evidence.
 - **alarm_events_1000.csv** — 1000 synthetic events in 402 incidents.
   *Helps:* volume/showcase and analysis. Not used by the live pipeline.
@@ -85,8 +86,8 @@ and confidence is low. The system abstains instead of inventing a cause.
 - **embeddings.py** — TF-IDF+SVD (LSA) dense embeddings + cosine search.
   Real embeddings with no model download; same contract a future
   nomic-embed-text/Chroma swap must beat. Honest result: embeddings alone
-  27/30, BM25 29/30, hybrid 29/30 — on this small, vocabulary-exact corpus
-  BM25 is strong, and we say so.
+  30/30, BM25 30/30, hybrid 30/30 after full-depth runbooks
+  (was 27/29/29) — on this small, vocabulary-exact corpus, and we say so.
 - **explain.py** — grounded narrative with citations. Ollama if
   `OLLAMA_HOST` is set and reachable, else labelled template.
   *Without it:* you lose the readable summary, not safety.
@@ -180,7 +181,8 @@ explanation → press Assign → show queue. Then Single alert → show honest
   ambiguous-case reasoning and drafting. The system degrades gracefully:
   LLM down, tickets still correct (template fallback, tests pass).
 - **Why BM25 if you have embeddings?** Baseline first, measured: BM25
-  29/30, embeddings 27/30, hybrid 29/30 on 30 golden scenarios. Embeddings
+  30/30, embeddings 30/30, hybrid 30/30 on 30 golden scenarios
+  (after full-depth runbooks; was 29/27/29). Embeddings
   add paraphrase robustness; hybrid keeps both. Neural embeddings
   (nomic-embed-text/Chroma) are the next comparison, same contract.
 - **What if it's unsure?** It abstains: single alerts and ambiguous
@@ -189,7 +191,7 @@ explanation → press Assign → show queue. Then Single alert → show honest
 - **How do you know triage isn't cheating?** Triage never reads scenario
   root cause/expected; a poisoned-scenario test enforces it, and the demo
   page ships with ground truth stripped.
-- **Accuracy?** Team 30/30, severity 29/30, retrieval top-1 29/30 — on a
+- **Accuracy?** Team 30/30, severity 29/30, retrieval top-1 30/30 — on a
   synthetic set we call easy. Numbers are a floor, not production claims.
 - **Why human Assign?** Accountability. Automation prepares everything;
   a human commits — matches real NOC practice and human-in-the-loop AIOps.

@@ -6,12 +6,13 @@ domains/names only (no codes, no root cause); triage scored against golden
 answers it never reads.
 
 ## Headline numbers
-- Retrieval top-1 (30 golden): BM25 **29/30**, embeddings (TF-IDF+SVD)
-  **27/30**, hybrid **29/30**
+- Retrieval top-1 (30 golden): BM25 **30/30**, embeddings (TF-IDF+SVD)
+  **30/30**, hybrid **30/30** (after expanding 11 runbooks to full depth,
+  401 lines; previously 29/27/29)
 - Triage team accuracy **30/30**, severity **29/30**
 - Hard/ambiguous abstention **8/8**; nonsense
   query abstains ✔; single alert abstains on root cause ✔
-- Tests: 13 unittest cases passing
+- Tests: 16 unittest cases passing
 
 ## Hard scenarios (abstention behaviour)
 | ID | Scenario | Expected | Actual | OK |

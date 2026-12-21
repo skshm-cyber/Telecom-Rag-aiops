@@ -1,9 +1,9 @@
 {
   "scenarios": 30,
   "retrieval_top1": {
-    "bm25": "29/30",
-    "embeddings_tfidf_svd": "27/30",
-    "hybrid_rrf": "29/30"
+    "bm25": "30/30",
+    "embeddings_tfidf_svd": "30/30",
+    "hybrid_rrf": "30/30"
   },
   "triage_team_accuracy": "30/30",
   "triage_severity_accuracy": "29/30",

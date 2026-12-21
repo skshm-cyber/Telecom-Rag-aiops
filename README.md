@@ -60,7 +60,7 @@ OLLAMA_HOST=http://ollama:11434 docker compose --profile llm up --build
 |---|---|---|
 | `data/alarm_catalogue.csv` | 27 alarm types: severity, causes, owning team, first action, escalation | Human-reviewable domain knowledge |
 | `data/scenarios.json` | 30 golden incidents with known root cause + expected triage | Makes evaluation possible |
-| `data/runbooks/` | 11 runbooks covering all 27 alarm codes | The knowledge RAG retrieves and cites |
+| `data/runbooks/` | 11 full runbooks (401 lines: symptoms/impact/checks/decisions/escalation/closure) covering all 27 alarm codes | The knowledge RAG retrieves and cites |
 | `data/alarm_events_1000.csv` | 1000 synthetic events, 402 incidents | Volume/showcase + analysis |
 | `src/aiops/` | simulator, correlation, triage, rag, ticket, pipeline, cli | Small modules, one job each |
 | `app/index.html` | Two-interface showcase (self-contained) | Demo that cannot fail on network |
@@ -70,10 +70,10 @@ OLLAMA_HOST=http://ollama:11434 docker compose --profile llm up --build
 
 ## Results so far
 
-- Retrieval top-1 (30 golden): BM25 **29/30**, TF-IDF+SVD embeddings **27/30**,
-  hybrid **29/30**. Triage team accuracy **30/30**, severity **29/30**.
+- Retrieval top-1 (30 golden): BM25 **30/30**, TF-IDF+SVD embeddings **30/30**,
+  hybrid **30/30** (after full-depth runbooks; was 29/27/29). Triage team accuracy **30/30**, severity **29/30**.
 - Explanation layer: Ollama when configured, else clearly-labelled template.
-- 13/13 tests pass. Hard-scenario abstention **8/8**. See `GUIDE.md` (plain-language how-it-works),
+- 16/16 tests pass. Hard-scenario abstention **8/8**. See `GUIDE.md` (plain-language how-it-works),
   `docs/EVALUATION.md` for per-scenario table and honest caveats.
 
 ## Roadmap
