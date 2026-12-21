@@ -16,6 +16,12 @@
  .field{margin:6px 0}.field b{color:#94a3b8;font-weight:600}
  #assignBtn{background:#16a34a;font-size:17px;padding:12px 28px;margin-top:12px}
  .log{font-size:13px;color:#cbd5e1}
+ #ragQ{width:min(420px,90%);padding:10px;font-size:15px}
+ .chip{background:#334155;padding:6px 10px;font-size:13px;margin:4px 4px 0 0}
+ .rag-hit{border-top:1px solid #334155;padding:10px 0}
+ .scorebar{height:8px;background:#334155;border-radius:4px;margin:6px 0}
+ .scorebar i{display:block;height:8px;background:#22c55e;border-radius:4px}
+ .muted{color:#94a3b8;font-size:13px}.snippet{color:#cbd5e1;font-size:14px}
 </style></head><body>
 <h1>Agentic AIOps — Telecom Incident Triage</h1>
 <p>Synthetic alarms only. Left: alarms arriving. Right: ticket auto-created — you only press <b>Assign</b>.</p>
@@ -33,8 +39,24 @@
   <button id="assignBtn" disabled>Assign ticket</button>
  </section>
 </div>
+<section class="card" style="margin-top:16px" aria-label="RAG runbook retrieval">
+ <h2>3 · RAG — runbook retrieval (live Python)</h2>
+ <p class="muted">This is the RAG step, visible: your query is searched against the
+ runbook chunks by the Python backend (hybrid BM25 + embeddings). Ranked chunks,
+ scores and snippets below are the actual retrieval result — not a mock-up.
+ Weak matches abstain instead of citing noise.</p>
+ <input id="ragQ" type="text" value="MME attach failure" aria-label="RAG search query">
+ <button id="ragBtn">🔎 Search runbooks (RAG)</button>
+ <div>
+  <button class="chip" data-q="MME attach failure">MME attach failure</button>
+  <button class="chip" data-q="PGW GTP tunnel creation failure IP pool">PGW session failure</button>
+  <button class="chip" data-q="VoLTE registration SIP 503">VoLTE / SIP 503</button>
+  <button class="chip" data-q="banana smoothie recipe">nonsense (should abstain)</button>
+ </div>
+ <div id="ragResults"><p>Searching runbooks…</p></div>
+</section>
 <section class="card" style="margin-top:16px" aria-label="Ticket queue">
- <h2>3 · Ticket queue</h2><div id="queue"><p>No tickets yet this session.</p></div>
+ <h2>4 · Ticket queue</h2><div id="queue"><p>No tickets yet this session.</p></div>
 </section>
 <script>
 "use strict";
@@ -132,6 +154,8 @@ function render(codes, scenario){
     t.log.map(l=>"<li>"+l+"</li>").join("")+"</ul>";
   const btn=document.getElementById("assignBtn");
   btn.disabled=false; btn.textContent="Assign to "+t.team;
+  renderRag(jsRagFallback(codes.map(c=>DATA.catalogue[c].domain+" "+DATA.catalogue[c].alarm_name).join(" ")),
+            "⚠️ JS fallback (offline) — RAG trace for ticket "+t.number);
 }
 document.getElementById("burstBtn").onclick=()=>{
   const n=Math.max(1,Math.min(10,+document.getElementById("count").value||5));
@@ -177,6 +201,7 @@ async function apiRender(path){
       t.work_log.map(l=>"<li>"+l+"</li>").join("")+"</ul>";
     const btn=document.getElementById("assignBtn");
     btn.disabled=false; btn.textContent="Assign to "+t.assignment_group;
+    renderRag(t.rag_trace, "✅ via Python API on Vercel — RAG trace for ticket "+t.number);
     return true;
   }catch(e){ return false; }
 }
@@ -203,4 +228,60 @@ document.getElementById("assignBtn").onclick = async (ev)=>{
   }
   ev.target.disabled=true; ev.target.textContent="✓ Assigned"; renderQueue();
 };
+
+/* --- RAG panel: make retrieval VISIBLE ---
+   Live path: GET /api/rag?q=... runs rag.py on the Python backend
+   (Vercel serverless). Offline file:// fallback does a simple keyword
+   match over the embedded runbooks and is labelled as such - never
+   presented as the real hybrid RAG. */
+const esc = x => String(x).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderRag(trace, sourceLabel){
+  const box = document.getElementById("ragResults");
+  if(!trace){ box.innerHTML = "<p>No RAG trace in this response.</p>"; return; }
+  let html = "<p><b>"+esc(sourceLabel)+"</b></p>"+
+    "<p class='muted'>Query: <code>"+esc(trace.query)+"</code><br>Method: "+
+    esc(trace.method||"keyword match")+"</p>";
+  if(trace.abstained || !(trace.results||[]).length){
+    html += "<p><b>⛔ Abstained</b> — no runbook chunk cleared the confidence "+
+      "threshold, so nothing is cited. (Try a telecom query above.)</p>";
+  } else {
+    const top = Math.max(...trace.results.map(r=>r.score||0), 0.0001);
+    html += trace.results.map(r =>
+      "<div class='rag-hit'><b>#"+r.rank+" "+esc(r.title)+"</b>"+
+      "<div class='muted'>chunk: <code>"+esc(r.chunk_id)+"</code></div>"+
+      "<div class='scorebar'><i style='width:"+Math.round(100*(r.score||0)/top)+"%'></i></div>"+
+      "<div class='muted'>fused score "+r.score+" · BM25 "+r.bm25_score+
+      " · embedding cosine "+r.embed_score+"</div>"+
+      "<p class='snippet'>"+esc(r.snippet)+"</p></div>").join("");
+  }
+  box.innerHTML = html;
+}
+function jsRagFallback(query){  // offline only; honest label in renderRag call
+  const terms = query.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const hits = Object.entries(DATA.runbooks).map(([name,text])=>{
+    const low = text.toLowerCase();
+    const score = terms.reduce((n,t)=>n+(low.split(t).length-1),0);
+    return {name, text, score}; }).filter(h=>h.score>0)
+    .sort((a,b)=>b.score-a.score).slice(0,3);
+  return {query, method:"JS keyword fallback (offline file - not the Python RAG)",
+    abstained: hits.length===0,
+    results: hits.map((h,i)=>({rank:i+1, title:h.name, chunk_id:h.name,
+      score:h.score, bm25_score:"-", embed_score:"-",
+      snippet:h.text.replace(/\s+/g," ").slice(0,240)}))};
+}
+async function ragSearch(query){
+  try{
+    const r = await fetch("/api/rag?q="+encodeURIComponent(query));
+    if(!r.ok) throw new Error(r.status);
+    renderRag(await r.json(), "✅ via Python API on Vercel — real rag.py retrieval");
+  }catch(e){
+    renderRag(jsRagFallback(query), "⚠️ JS fallback (offline) — Python API not reachable");
+  }
+}
+document.getElementById("ragBtn").onclick =
+  ()=>ragSearch(document.getElementById("ragQ").value.trim()||"MME attach failure");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+  document.getElementById("ragQ").value=b.dataset.q; ragSearch(b.dataset.q); });
+ragSearch("MME attach failure");  // show RAG working immediately on load
 </script></body></html>

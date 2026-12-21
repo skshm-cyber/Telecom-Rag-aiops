@@ -4,7 +4,8 @@ Why: the two-interface demo must run the REAL Python pipeline (embeddings,
 hybrid RAG, explanation), not only mirrored JS. FastAPI would add dependency
 weight for three endpoints; stdlib keeps Docker tiny and viva-proof.
 Endpoints: GET / (app), GET /api/health, GET /api/burst?count=5&seed=7,
-GET /api/single, GET /api/tickets (persistent queue),
+GET /api/single, GET /api/rag?q=... (visible retrieval trace),
+GET /api/tickets (persistent queue),
 POST /api/assign {ticket_number} (idempotent, persisted to
 data/ticket_queue.json via store.py).
 Run: PYTHONPATH=src python3 -m aiops.server [port]
@@ -62,6 +63,11 @@ class Handler(BaseHTTPRequestHandler):
             self._json(_payload(*PIPE.run_burst(count, seed)))
         elif url.path == "/api/single":
             self._json(_payload(*PIPE.run_single(seed)))
+        elif url.path == "/api/rag":
+            query = q.get("q", [""])[0].strip()
+            if not query:
+                return self._json({"error": "q query parameter is required"}, 400)
+            self._json(PIPE.rag_search(query))
         elif url.path == "/api/tickets":
             self._json({"tickets": STORE.list()})
         elif url.path == "/api/health":

@@ -70,6 +70,8 @@ class Ticket:
     first_action: str
     escalation: str
     citations: list[str] = field(default_factory=list)
+    # Visible RAG evidence (query, ranked chunks, scores) - see rag.rag_trace.
+    rag_trace: dict = field(default_factory=dict)
     explanation: str = ""
     explanation_source: str = ""
     work_log: list[str] = field(default_factory=list)

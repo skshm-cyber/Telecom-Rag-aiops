@@ -150,3 +150,27 @@ class TestHardScenariosAndStore(unittest.TestCase):
             self.assertTrue(TicketStore(path).get(ticket.number)
                             .status.startswith("Assigned"))
             self.assertIsNone(reopened.assign("INC9999"))
+
+
+class TestRagVisibility(unittest.TestCase):
+    """RAG must be visible: trace with ranked chunks/scores, honest abstention."""
+
+    def test_rag_search_returns_ranked_chunks_with_scores(self):
+        trace = Pipeline().rag_search("MME attach failure")
+        self.assertFalse(trace["abstained"])
+        self.assertEqual(trace["results"][0]["source"], "mme-attach-degradation")
+        self.assertEqual(trace["results"][0]["rank"], 1)
+        for hit in trace["results"]:
+            self.assertIn("chunk_id", hit)
+            self.assertGreater(hit["bm25_score"], 0)
+            self.assertTrue(hit["snippet"])
+
+    def test_rag_search_abstains_on_nonsense(self):
+        trace = Pipeline().rag_search("banana smoothie recipe xyzzy")
+        self.assertTrue(trace["abstained"])
+        self.assertEqual(trace["results"], [])
+
+    def test_burst_ticket_carries_rag_trace(self):
+        _, ticket = Pipeline().run_burst(5, seed=7)
+        self.assertTrue(ticket.rag_trace["query"])
+        self.assertEqual(len(ticket.rag_trace["results"]), len(ticket.citations))

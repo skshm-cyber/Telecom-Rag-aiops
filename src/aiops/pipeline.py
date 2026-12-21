@@ -10,7 +10,7 @@ from .catalogue import load_catalogue, load_scenarios
 from .correlation import correlate
 from .models import Ticket
 from .explain import explain
-from .rag import HybridIndex, load_chunks, retrieve_hybrid
+from .rag import HybridIndex, incident_query, load_chunks, rag_trace
 from .simulator import generate_burst, generate_single
 from .ticket import build_ticket
 from .triage import triage
@@ -27,6 +27,10 @@ class Pipeline:
         events, scenario = generate_burst(self.catalogue, self.scenarios, count, rng)
         return events, self._finish(events, scenario)
 
+    def rag_search(self, query: str) -> dict:
+        """Direct runbook search for GET /api/rag - RAG, visible on demand."""
+        return rag_trace(self.index, query)
+
     def run_single(self, seed: int | None = None) -> tuple[list, Ticket]:
         rng = random.Random(seed)
         events = generate_single(self.catalogue, rng)
@@ -35,8 +39,11 @@ class Pipeline:
     def _finish(self, events, scenario) -> Ticket:
         incident = correlate(events, scenario)
         result = triage(incident, self.catalogue)
-        citations = retrieve_hybrid(self.index, incident)
+        trace = rag_trace(self.index, incident_query(incident))
+        citations = [{"source": r["source"], "section": r["title"]}
+                     for r in trace["results"]]
         ticket = build_ticket(incident, result, citations)
+        ticket.rag_trace = trace
         exp = explain(result, citations, [a.alarm_name for a in incident.alarms])
         ticket.explanation, ticket.explanation_source = exp["text"], exp["source"]
         ticket.work_log.append(f"Explanation ({exp['source']}): {exp['text']}")

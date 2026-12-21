@@ -103,18 +103,51 @@ class HybridIndex:
         return ranked
 
 
-def retrieve_hybrid(index: HybridIndex, incident: Incident) -> list[dict]:
-    """Cited sections, or [] (abstain) when evidence is weak.
+def incident_query(incident: Incident) -> str:
+    """Retrieval query from alarm domains/names only - never root cause."""
+    return " ".join(f"{a.domain} {a.alarm_name}" for a in incident.alarms)
 
-    Abstain rule: top hit must clear BOTH a minimum semantic similarity and
-    a minimum keyword score. Ambiguous incidents therefore say 'not enough
-    evidence' instead of citing a confident-sounding wrong runbook.
+
+def _snippet(text: str, limit: int = 240) -> str:
+    """One-line preview so the UI can SHOW what was retrieved."""
+    clean = " ".join(line.lstrip("# ").strip() for line in text.splitlines() if line.strip())
+    return clean[:limit] + ("..." if len(clean) > limit else "")
+
+
+def rag_trace(index: HybridIndex, query: str, top_k: int = 3) -> dict:
+    """Visible retrieval trace: query, ranked chunks, scores, abstention.
+
+    Why: citations alone look like magic. This trace is the evidence -
+    anyone can see which runbook chunks matched, how strongly (BM25 keyword
+    + embedding cosine, fused), and when retrieval abstains instead of
+    citing a weak match. Same abstain rule as retrieve_hybrid: the top hit
+    must clear a minimum semantic OR keyword score.
     """
-    query = " ".join(f"{a.domain} {a.alarm_name}" for a in incident.alarms)
-    results = index.search(query)
-    if not results:
-        return []
-    top = results[0]
-    if top["embed_score"] < EMBED_ABSTAIN_THRESHOLD and top["bm25_score"] < ABSTAIN_THRESHOLD:
-        return []
-    return results
+    hits = index.search(query, top_k=top_k)
+    abstained = (not hits or (hits[0]["embed_score"] < EMBED_ABSTAIN_THRESHOLD
+                              and hits[0]["bm25_score"] < ABSTAIN_THRESHOLD))
+    results = [] if abstained else [
+        {"rank": i + 1,
+         "chunk_id": f"{h['source']}#{h['section']}",
+         "source": h["source"], "title": h["section"],
+         "score": h["score"], "bm25_score": h["bm25_score"],
+         "embed_score": round(h["embed_score"], 4),
+         "snippet": _snippet(h["text"])}
+        for i, h in enumerate(hits)]
+    return {"query": query, "query_terms": sorted(set(_tokens(query))),
+            "method": "hybrid BM25 + TF-IDF/SVD embeddings (reciprocal-rank fusion)",
+            "abstained": abstained,
+            "thresholds": {"embed_min": EMBED_ABSTAIN_THRESHOLD,
+                           "bm25_min": ABSTAIN_THRESHOLD},
+            "results": results,
+            # Weak candidates shown only for transparency when abstaining.
+            "candidates": [{"chunk_id": f"{h['source']}#{h['section']}",
+                            "bm25_score": h["bm25_score"],
+                            "embed_score": round(h["embed_score"], 4)}
+                           for h in hits] if abstained else []}
+
+
+def retrieve_hybrid(index: HybridIndex, incident: Incident) -> list[dict]:
+    """Cited sections, or [] (abstain) when evidence is weak."""
+    trace = rag_trace(index, incident_query(incident))
+    return [{"source": r["source"], "section": r["title"]} for r in trace["results"]]
