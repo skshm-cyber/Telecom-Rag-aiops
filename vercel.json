@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","functions":{"api/index.py":{"includeFiles":"{src/**,app/**,data/alarm_catalogue.csv,data/scenarios.json,data/runbooks/**}"}},"rewrites":[{"destination":"/api/index.py","source":"/api/(.*)"},{"destination":"/api/index.py","source":"/"}]}

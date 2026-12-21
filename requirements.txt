@@ -1,0 +1,2 @@
+# Intentionally empty: the pipeline is stdlib-only, so Vercel installs
+# nothing and the function bundle stays tiny and reproducible.

@@ -14,23 +14,25 @@ core operations (MSC, MME, PGW, HLR, IMS, 5G AMF/SMF/UPF).
 
 ## Deployment (free)
 
-**Real Python + RAG backend — Render free tier.** `render.yaml` in this repo is
-a Render Blueprint: connect this repo in Render (New → Blueprint) and it
-deploys `telecom-rag-aiops` running the actual server
-(`PYTHONPATH=src python3 -m aiops.server`, stdlib only, no build step).
-Render injects `$PORT`, which the server reads; health check is `/api/health`.
-Every push to `main` auto-deploys. Free-tier limits: the service sleeps after
-~15 minutes idle (first request then takes ~1 minute to wake) and includes
-750 instance-hours/month. On Render, alarms → correlation → hybrid RAG over
-the runbooks → auto-ticket all execute server-side in Python.
+**Real Python + RAG backend — Vercel Hobby (free, no card).** Import this
+repo in Vercel (framework preset **Other**, root directory `./`, no build
+command) and `api/index.py` runs as a Python serverless function reusing
+the exact local server handler: alarms → correlation → triage → hybrid
+BM25+embedding RAG over the runbooks → auto-ticket, all server-side in
+Python (`/`, `/api/health`, `/api/burst`, `/api/single`, `/api/tickets`,
+`POST /api/assign`). `vercel.json` rewrites those routes to the function
+and bundles `src/`, `app/` and the catalogue/scenarios/runbooks via
+`includeFiles`; stdlib only, so nothing is installed. Honest serverless
+caveat: the filesystem is read-only except `/tmp`, so the ticket queue
+lives in `/tmp` and resets on cold start — local/Docker runs keep the
+persistent queue. Every push to `main` auto-deploys.
 
 **Static mirror — GitHub Pages: ▶ https://skshm-cyber.github.io/Telecom-Rag-aiops/**
 
 Pages serves static files only, so that hosted demo runs the self-contained
 JavaScript mirror of the pipeline (same catalogue, correlation, triage, RAG
 citations and ticket logic, no server needed) — instant to open, never sleeps.
-Use Pages for a quick look, Render for the real backend. Cloudflare Pages
-would work the same way as GitHub Pages for the static mirror.
+Use Pages for a quick look, Vercel for the real backend.
 
 ## Quick start
 
