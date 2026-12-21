@@ -1,0 +1,84 @@
+[
+  {
+    "scenario_id": "HARD-01",
+    "title": "Single generic CPU alarm, no corroboration",
+    "alarms": [
+      "GEN-001"
+    ],
+    "expect_abstain_cause": true,
+    "note": "Lone P3 platform alarm: ticket to NOC L1, no root-cause claim."
+  },
+  {
+    "scenario_id": "HARD-02",
+    "title": "Conflicting domains, no shared cause evident",
+    "alarms": [
+      "MSC-002",
+      "CHG-001",
+      "NTP-001"
+    ],
+    "expect_abstain_cause": true,
+    "note": "Voice + charging + NTP: likely coincidence, confidence must drop."
+  },
+  {
+    "scenario_id": "HARD-03",
+    "title": "Two P2s, different teams, ambiguous lead",
+    "alarms": [
+      "IMS-001",
+      "PGW-001"
+    ],
+    "expect_abstain_cause": true,
+    "note": "IMS vs packet core: lead team ambiguous, say so."
+  },
+  {
+    "scenario_id": "HARD-04",
+    "title": "Auth failures alone, HLR vs signalling unclear",
+    "alarms": [
+      "HLR-001"
+    ],
+    "expect_abstain_cause": true,
+    "note": "Single alert path."
+  },
+  {
+    "scenario_id": "HARD-05",
+    "title": "Clear transport storm (control, should NOT abstain)",
+    "alarms": [
+      "RAN-001",
+      "MME-002",
+      "GEN-002"
+    ],
+    "expect_abstain_cause": false,
+    "note": "Corroborated P1 storm: confident triage expected."
+  },
+  {
+    "scenario_id": "HARD-06",
+    "title": "Security anomaly plus auth spike",
+    "alarms": [
+      "SEC-001",
+      "HLR-001"
+    ],
+    "expect_abstain_cause": true,
+    "note": "Attack vs HLR fault ambiguous: human/security review, low confidence."
+  },
+  {
+    "scenario_id": "HARD-07",
+    "title": "DNS plus IMS (known cascade, should NOT abstain)",
+    "alarms": [
+      "DNS-001",
+      "IMS-001",
+      "IMS-002"
+    ],
+    "expect_abstain_cause": false,
+    "note": "Runbook documents DNS->IMS cascade."
+  },
+  {
+    "scenario_id": "HARD-08",
+    "title": "Unrelated P3 noise only",
+    "alarms": [
+      "NTP-001",
+      "GEN-002",
+      "MSC-002"
+    ],
+    "expect_abstain_cause": true,
+    "note": "No P1/P2, three domains: low confidence."
+  }
+]

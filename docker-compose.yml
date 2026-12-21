@@ -1,0 +1,23 @@
+# Capstone deployment.
+# app: real Python pipeline (simulator -> correlation -> triage ->
+#      hybrid BM25+embedding RAG -> explanation -> auto-ticket) + demo UI.
+# ollama (optional profile): local LLM explanation layer. Model weights live
+# in a named volume, never in an image. Enable: docker compose --profile llm up
+# then: docker compose exec ollama ollama pull phi3
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Empty = labelled template explanation. Set by llm profile override below.
+      OLLAMA_HOST: "${OLLAMA_HOST:-}"
+  ollama:
+    image: ollama/ollama
+    profiles: ["llm"]
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      - "11434:11434"
+volumes:
+  ollama-models:

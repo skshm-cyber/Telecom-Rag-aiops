@@ -1,0 +1,518 @@
+{
+  "scenarios": 30,
+  "retrieval_top1": {
+    "bm25": "29/30",
+    "embeddings_tfidf_svd": "27/30",
+    "hybrid_rrf": "29/30"
+  },
+  "triage_team_accuracy": "30/30",
+  "triage_severity_accuracy": "29/30",
+  "hybrid_abstentions_on_golden": 0,
+  "nonsense_query_abstains": true,
+  "hard_scenario_abstention": "8/8",
+  "hard_scenarios": [
+    {
+      "scenario": "HARD-01",
+      "title": "Single generic CPU alarm, no corroboration",
+      "expected_abstain": true,
+      "abstained": true,
+      "ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "HARD-02",
+      "title": "Conflicting domains, no shared cause evident",
+      "expected_abstain": true,
+      "abstained": true,
+      "ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "HARD-03",
+      "title": "Two P2s, different teams, ambiguous lead",
+      "expected_abstain": true,
+      "abstained": true,
+      "ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "HARD-04",
+      "title": "Auth failures alone, HLR vs signalling unclear",
+      "expected_abstain": true,
+      "abstained": true,
+      "ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "HARD-05",
+      "title": "Clear transport storm (control, should NOT abstain)",
+      "expected_abstain": false,
+      "abstained": false,
+      "ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "HARD-06",
+      "title": "Security anomaly plus auth spike",
+      "expected_abstain": true,
+      "abstained": true,
+      "ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "HARD-07",
+      "title": "DNS plus IMS (known cascade, should NOT abstain)",
+      "expected_abstain": false,
+      "abstained": false,
+      "ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "HARD-08",
+      "title": "Unrelated P3 noise only",
+      "expected_abstain": true,
+      "abstained": true,
+      "ok": true,
+      "confidence": "low (abstain on root cause)"
+    }
+  ],
+  "per_scenario": [
+    {
+      "scenario": "SCN-01",
+      "alarms": [
+        "MME-001",
+        "GEN-001",
+        "HLR-001"
+      ],
+      "expected_team": "Packet Core L2",
+      "triage_team": "Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-02",
+      "alarms": [
+        "MME-002",
+        "MSC-001",
+        "GEN-002"
+      ],
+      "expected_team": "Transport + Packet Core L2",
+      "triage_team": "Transport + Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P1",
+      "triage_severity": "P1",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-03",
+      "alarms": [
+        "PGW-001",
+        "PGW-002"
+      ],
+      "expected_team": "Packet Core L2",
+      "triage_team": "Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "medium"
+    },
+    {
+      "scenario": "SCN-04",
+      "alarms": [
+        "IMS-001",
+        "IMS-002",
+        "GEN-001"
+      ],
+      "expected_team": "IMS L2",
+      "triage_team": "IMS L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-05",
+      "alarms": [
+        "HLR-001"
+      ],
+      "expected_team": "Core Signalling L2",
+      "triage_team": "Core Signalling L2",
+      "team_ok": true,
+      "expected_severity": "P3",
+      "triage_severity": "P2",
+      "severity_ok": false,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-06",
+      "alarms": [
+        "SGW-001",
+        "GEN-001",
+        "PGW-002"
+      ],
+      "expected_team": "Packet Core L2",
+      "triage_team": "Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-07",
+      "alarms": [
+        "SGW-002",
+        "PGW-001",
+        "GEN-002"
+      ],
+      "expected_team": "Transport + Packet Core L2",
+      "triage_team": "Transport + Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P1",
+      "triage_severity": "P1",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-08",
+      "alarms": [
+        "AMF-001",
+        "GEN-001",
+        "HSS-001"
+      ],
+      "expected_team": "5G Core L2",
+      "triage_team": "5G Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-09",
+      "alarms": [
+        "AMF-002",
+        "RAN-001",
+        "GEN-002"
+      ],
+      "expected_team": "Transport + 5G Core L2",
+      "triage_team": "Transport + 5G Core L2",
+      "team_ok": true,
+      "expected_severity": "P1",
+      "triage_severity": "P1",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-10",
+      "alarms": [
+        "SMF-001",
+        "UPF-001"
+      ],
+      "expected_team": "5G Core L2",
+      "triage_team": "5G Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "medium"
+    },
+    {
+      "scenario": "SCN-11",
+      "alarms": [
+        "UPF-001",
+        "GEN-001",
+        "GEN-002"
+      ],
+      "expected_team": "5G Core L2",
+      "triage_team": "5G Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-12",
+      "alarms": [
+        "UPF-002",
+        "SMF-001",
+        "AMF-001"
+      ],
+      "expected_team": "5G Core L2 + Transport",
+      "triage_team": "5G Core L2 + Transport",
+      "team_ok": true,
+      "expected_severity": "P1",
+      "triage_severity": "P1",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-13",
+      "alarms": [
+        "HSS-001",
+        "IMS-002",
+        "HLR-001"
+      ],
+      "expected_team": "Core Signalling L2",
+      "triage_team": "Core Signalling L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-14",
+      "alarms": [
+        "DNS-001",
+        "IMS-001",
+        "PGW-001"
+      ],
+      "expected_team": "Platform L2",
+      "triage_team": "Platform L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-15",
+      "alarms": [
+        "NTP-001",
+        "HSS-001"
+      ],
+      "expected_team": "Core Signalling L2",
+      "triage_team": "Core Signalling L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "medium"
+    },
+    {
+      "scenario": "SCN-16",
+      "alarms": [
+        "DB-001",
+        "HLR-002",
+        "HSS-001"
+      ],
+      "expected_team": "Database L2",
+      "triage_team": "Database L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-17",
+      "alarms": [
+        "CHG-001",
+        "PGW-002"
+      ],
+      "expected_team": "Charging L2",
+      "triage_team": "Charging L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-18",
+      "alarms": [
+        "SEC-001",
+        "HLR-001"
+      ],
+      "expected_team": "Security Operations",
+      "triage_team": "Security Operations",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-19",
+      "alarms": [
+        "PWR-001",
+        "RAN-001",
+        "MME-002"
+      ],
+      "expected_team": "RAN + Transport L2",
+      "triage_team": "RAN + Transport L2",
+      "team_ok": true,
+      "expected_severity": "P1",
+      "triage_severity": "P1",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-20",
+      "alarms": [
+        "MSC-001",
+        "GEN-002"
+      ],
+      "expected_team": "Voice Core L2",
+      "triage_team": "Voice Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "medium"
+    },
+    {
+      "scenario": "SCN-21",
+      "alarms": [
+        "MSC-002",
+        "HLR-001"
+      ],
+      "expected_team": "Core Signalling L2",
+      "triage_team": "Core Signalling L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "medium"
+    },
+    {
+      "scenario": "SCN-22",
+      "alarms": [
+        "IMS-002",
+        "HSS-001"
+      ],
+      "expected_team": "IMS L2",
+      "triage_team": "IMS L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-23",
+      "alarms": [
+        "PGW-002",
+        "CHG-001"
+      ],
+      "expected_team": "Packet Core L2",
+      "triage_team": "Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-24",
+      "alarms": [
+        "MME-002",
+        "RAN-001"
+      ],
+      "expected_team": "Transport + Packet Core L2",
+      "triage_team": "Transport + Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P1",
+      "triage_severity": "P1",
+      "severity_ok": true,
+      "confidence": "medium"
+    },
+    {
+      "scenario": "SCN-25",
+      "alarms": [
+        "GEN-001"
+      ],
+      "expected_team": "NOC L1",
+      "triage_team": "NOC L1",
+      "team_ok": true,
+      "expected_severity": "P3",
+      "triage_severity": "P3",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-26",
+      "alarms": [
+        "RAN-001",
+        "MME-002",
+        "MSC-001",
+        "GEN-002",
+        "PWR-001"
+      ],
+      "expected_team": "RAN + Transport L2",
+      "triage_team": "RAN + Transport L2",
+      "team_ok": true,
+      "expected_severity": "P1",
+      "triage_severity": "P1",
+      "severity_ok": true,
+      "confidence": "high"
+    },
+    {
+      "scenario": "SCN-27",
+      "alarms": [
+        "AMF-001",
+        "HSS-001",
+        "DB-001"
+      ],
+      "expected_team": "5G Core L2",
+      "triage_team": "5G Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-28",
+      "alarms": [
+        "PGW-001",
+        "SGW-001"
+      ],
+      "expected_team": "Packet Core L2",
+      "triage_team": "Packet Core L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "medium"
+    },
+    {
+      "scenario": "SCN-29",
+      "alarms": [
+        "IMS-001",
+        "DNS-001",
+        "GEN-001"
+      ],
+      "expected_team": "IMS L2",
+      "triage_team": "IMS L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "low (abstain on root cause)"
+    },
+    {
+      "scenario": "SCN-30",
+      "alarms": [
+        "HLR-002",
+        "DB-001"
+      ],
+      "expected_team": "Database L2",
+      "triage_team": "Database L2",
+      "team_ok": true,
+      "expected_severity": "P2",
+      "triage_severity": "P2",
+      "severity_ok": true,
+      "confidence": "medium"
+    }
+  ],
+  "note": "Synthetic set is easy; numbers are a floor, not a production claim."
+}

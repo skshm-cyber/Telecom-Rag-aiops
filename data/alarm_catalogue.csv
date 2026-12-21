@@ -1,0 +1,28 @@
+alarm_code,domain,alarm_name,default_severity,likely_causes,owning_team,first_action,escalate_to
+MME-001,MME,Attach success rate degradation,P2,MME overload; S1 interface issue; HSS latency,Packet Core L2,Check MME CPU/session load and S1 link status,Packet Core L3 / Vendor TAC
+MME-002,MME,S1-MME link down,P1,eNodeB transport failure; SCTP association loss,Transport + Packet Core L2,Verify transport path and SCTP association state,NOC Manager / Transport L3
+PGW-001,PGW,GTP tunnel creation failure,P2,PGW resource exhaustion; APN config error; IP pool depletion,Packet Core L2,Check IP pool utilisation and APN configuration,Packet Core L3
+PGW-002,PGW,Data session drop spike,P2,PGW restart; bearer timeout; charging interface failure,Packet Core L2,Check PGW node health and Gx/Gy interface status,Packet Core L3 / Charging team
+HLR-001,HLR,Authentication failure spike,P2,HLR database latency; AuC sync issue; MAP signalling congestion,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Core Signalling L3
+HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning error; replication lag,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,IT Provisioning lead
+MSC-001,MSC,Call setup success rate drop,P2,MSC overload; trunk congestion; BICC/ISUP link failure,Voice Core L2,Check trunk utilisation and signalling link status,Voice Core L3
+MSC-002,MSC,Location update failure spike,P3,VLR capacity; MAP congestion; HLR latency,Voice Core L2,Check VLR occupancy and MAP response times,Core Signalling L3
+IMS-001,IMS,SIP 503 response spike,P2,P-CSCF overload; S-CSCF registration storm; DNS failure,IMS L2,Check CSCF node load and DNS resolution,IMS L3
+IMS-002,IMS,VoLTE registration failure,P2,IMS APN issue; Diameter Cx interface failure; HSS latency,IMS L2,Check Cx interface and HSS response time,IMS L3 / Packet Core L3
+GEN-001,Platform,Node CPU utilisation high,P3,Traffic surge; runaway process; capacity limit,NOC L1,Identify top processes and traffic trend,Platform L2
+GEN-002,Platform,Link utilisation threshold breach,P3,Traffic growth; rerouted traffic after failure,Transport L2,Verify if reroute-related; check capacity headroom,Capacity Planning
+SGW-001,SGW,Bearer creation failure spike,P2,SGW resource exhaustion; S5/S8 interface issue,Packet Core L2,Check SGW session load and S5/S8 link status,Packet Core L3
+SGW-002,SGW,SGW-PGW path failure,P1,Transport failure; GTP path down,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,NOC Manager
+AMF-001,AMF,5G registration success degradation,P2,AMF overload; N2 interface issue; UDM latency,5G Core L2,Check AMF load N2 links and UDM response time,5G Core L3
+AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport cut; SCTP association loss,Transport + 5G Core L2,Verify transport path and SCTP associations,NOC Manager
+SMF-001,SMF,PDU session establishment failure,P2,SMF overload; UPF selection failure; policy error,5G Core L2,Check SMF load and UPF availability,5G Core L3
+UPF-001,UPF,User plane throughput degradation,P2,UPF congestion; N3/N6 interface issue,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,5G Core L3
+UPF-002,UPF,UPF node unreachable,P1,Node failure; transport isolation,5G Core L2 + Transport,Check node health and management reachability,5G Core L3 / Vendor TAC
+HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,HSS database latency; Diameter peer congestion,Core Signalling L2,Check Diameter peer status and HSS DB response,Core Signalling L3
+DNS-001,Platform,DNS resolution failure for core FQDNs,P2,DNS server failure; zone misconfiguration,Platform L2,Check DNS server health and recent zone changes,Platform L3
+NTP-001,Platform,NTP synchronisation loss,P3,NTP source unreachable; clock drift,Platform L2,Check NTP source reachability and drift values,Platform L3
+DB-001,Platform,Subscriber database replication lag,P2,Replication link congestion; DB load,Database L2,Check replication lag trend and DB load,Database L3
+CHG-001,Charging,Online charging session failure,P2,OCS overload; Gy interface failure,Charging L2,Check OCS load and Gy peer status,Charging L3
+SEC-001,Security,Signalling firewall anomaly detected,P2,Malformed signalling; possible attack pattern,Security Operations,Review flagged signalling patterns and source,Security Lead
+RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,Transport cut; power failure at aggregation site,RAN + Transport L2,Confirm site power and transport status,NOC Manager
+PWR-001,Platform,Site power failure on battery,P2,Mains failure; DG not started,Field Operations,Dispatch field team and check DG status,Field Ops Manager

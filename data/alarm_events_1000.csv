@@ -1,0 +1,1001 @@
+event_id,incident_id,scenario_id,timestamp,region,alarm_code,domain,alarm_name,severity,owning_team,first_action,status
+EVT-0001,INC-001,SCN-21,2027-01-05T00:19:00,Delhi NCR,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Acknowledged
+EVT-0002,INC-001,SCN-21,2027-01-05T00:21:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0003,INC-002,SCN-08,2027-01-05T00:41:00,Mumbai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0004,INC-002,SCN-08,2027-01-05T00:43:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0005,INC-002,SCN-08,2027-01-05T00:45:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0006,INC-003,SCN-01,2027-01-05T00:57:00,Hyderabad,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Active
+EVT-0007,INC-003,SCN-01,2027-01-05T00:59:00,Hyderabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0008,INC-003,SCN-01,2027-01-05T01:01:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0009,INC-004,SCN-23,2027-01-05T02:25:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0010,INC-004,SCN-23,2027-01-05T02:27:00,Pune,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0011,INC-005,SCN-19,2027-01-05T03:05:00,Delhi NCR,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0012,INC-005,SCN-19,2027-01-05T03:07:00,Delhi NCR,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0013,INC-005,SCN-19,2027-01-05T03:09:00,Delhi NCR,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0014,INC-006,SCN-09,2027-01-05T03:29:00,Hyderabad,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Acknowledged
+EVT-0015,INC-006,SCN-09,2027-01-05T03:31:00,Hyderabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0016,INC-006,SCN-09,2027-01-05T03:33:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0017,INC-007,SCN-13,2027-01-05T03:46:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0018,INC-007,SCN-13,2027-01-05T03:48:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0019,INC-007,SCN-13,2027-01-05T03:50:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0020,INC-008,SCN-24,2027-01-05T04:49:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0021,INC-008,SCN-24,2027-01-05T04:51:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0022,INC-009,SCN-18,2027-01-05T05:31:00,Kolkata,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0023,INC-009,SCN-18,2027-01-05T05:33:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0024,INC-010,SCN-02,2027-01-05T07:00:00,Hyderabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0025,INC-010,SCN-02,2027-01-05T07:02:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0026,INC-010,SCN-02,2027-01-05T07:04:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0027,INC-011,SCN-28,2027-01-05T07:17:00,Pune,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0028,INC-011,SCN-28,2027-01-05T07:19:00,Pune,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0029,INC-012,SCN-21,2027-01-05T08:08:00,Bengaluru,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Acknowledged
+EVT-0030,INC-012,SCN-21,2027-01-05T08:10:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0031,INC-013,SCN-07,2027-01-05T09:38:00,Chennai,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Active
+EVT-0032,INC-013,SCN-07,2027-01-05T09:40:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0033,INC-013,SCN-07,2027-01-05T09:42:00,Chennai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0034,INC-014,SCN-06,2027-01-05T10:42:00,Pune,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0035,INC-014,SCN-06,2027-01-05T10:44:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0036,INC-014,SCN-06,2027-01-05T10:46:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0037,INC-015,SCN-27,2027-01-05T10:54:00,Hyderabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0038,INC-015,SCN-27,2027-01-05T10:56:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0039,INC-015,SCN-27,2027-01-05T10:58:00,Hyderabad,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0040,INC-016,SCN-09,2027-01-05T11:07:00,Hyderabad,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Acknowledged
+EVT-0041,INC-016,SCN-09,2027-01-05T11:09:00,Hyderabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0042,INC-016,SCN-09,2027-01-05T11:11:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0043,INC-017,SCN-13,2027-01-05T12:34:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0044,INC-017,SCN-13,2027-01-05T12:36:00,Ahmedabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0045,INC-017,SCN-13,2027-01-05T12:38:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0046,INC-018,SCN-08,2027-01-05T13:50:00,Chennai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0047,INC-018,SCN-08,2027-01-05T13:52:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0048,INC-018,SCN-08,2027-01-05T13:54:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0049,INC-019,SCN-08,2027-01-05T14:12:00,Ahmedabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0050,INC-019,SCN-08,2027-01-05T14:14:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0051,INC-019,SCN-08,2027-01-05T14:16:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0052,INC-020,SCN-05,2027-01-05T15:37:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0053,INC-021,SCN-20,2027-01-05T15:50:00,Pune,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0054,INC-021,SCN-20,2027-01-05T15:52:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0055,INC-022,SCN-17,2027-01-05T16:27:00,Delhi NCR,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0056,INC-022,SCN-17,2027-01-05T16:29:00,Delhi NCR,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0057,INC-023,SCN-25,2027-01-05T17:54:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0058,INC-024,SCN-10,2027-01-05T18:54:00,Bengaluru,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Cleared
+EVT-0059,INC-024,SCN-10,2027-01-05T18:56:00,Bengaluru,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0060,INC-025,SCN-24,2027-01-05T19:32:00,Bengaluru,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0061,INC-025,SCN-24,2027-01-05T19:34:00,Bengaluru,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0062,INC-026,SCN-27,2027-01-05T20:58:00,Hyderabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0063,INC-026,SCN-27,2027-01-05T21:00:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0064,INC-026,SCN-27,2027-01-05T21:02:00,Hyderabad,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0065,INC-027,SCN-18,2027-01-05T22:10:00,Delhi NCR,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Acknowledged
+EVT-0066,INC-027,SCN-18,2027-01-05T22:12:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0067,INC-028,SCN-01,2027-01-05T22:29:00,Kolkata,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Acknowledged
+EVT-0068,INC-028,SCN-01,2027-01-05T22:31:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0069,INC-028,SCN-01,2027-01-05T22:33:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0070,INC-029,SCN-08,2027-01-05T23:46:00,Mumbai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0071,INC-029,SCN-08,2027-01-05T23:48:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0072,INC-029,SCN-08,2027-01-05T23:50:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0073,INC-030,SCN-25,2027-01-06T00:59:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0074,INC-031,SCN-22,2027-01-06T02:04:00,Bengaluru,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0075,INC-031,SCN-22,2027-01-06T02:06:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0076,INC-032,SCN-07,2027-01-06T03:18:00,Hyderabad,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Acknowledged
+EVT-0077,INC-032,SCN-07,2027-01-06T03:20:00,Hyderabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0078,INC-032,SCN-07,2027-01-06T03:22:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0079,INC-033,SCN-15,2027-01-06T04:29:00,Ahmedabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0080,INC-033,SCN-15,2027-01-06T04:31:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0081,INC-034,SCN-08,2027-01-06T04:42:00,Kolkata,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0082,INC-034,SCN-08,2027-01-06T04:44:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0083,INC-034,SCN-08,2027-01-06T04:46:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0084,INC-035,SCN-01,2027-01-06T04:56:00,Delhi NCR,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Active
+EVT-0085,INC-035,SCN-01,2027-01-06T04:58:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0086,INC-035,SCN-01,2027-01-06T05:00:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0087,INC-036,SCN-28,2027-01-06T05:43:00,Mumbai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0088,INC-036,SCN-28,2027-01-06T05:45:00,Mumbai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0089,INC-037,SCN-22,2027-01-06T06:50:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0090,INC-037,SCN-22,2027-01-06T06:52:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0091,INC-038,SCN-08,2027-01-06T07:55:00,Pune,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0092,INC-038,SCN-08,2027-01-06T07:57:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0093,INC-038,SCN-08,2027-01-06T07:59:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0094,INC-039,SCN-22,2027-01-06T08:55:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0095,INC-039,SCN-22,2027-01-06T08:57:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0096,INC-040,SCN-15,2027-01-06T09:06:00,Mumbai,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0097,INC-040,SCN-15,2027-01-06T09:08:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0098,INC-041,SCN-24,2027-01-06T09:54:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0099,INC-041,SCN-24,2027-01-06T09:56:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0100,INC-042,SCN-07,2027-01-06T11:07:00,Ahmedabad,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Active
+EVT-0101,INC-042,SCN-07,2027-01-06T11:09:00,Ahmedabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0102,INC-042,SCN-07,2027-01-06T11:11:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0103,INC-043,SCN-09,2027-01-06T12:11:00,Hyderabad,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Active
+EVT-0104,INC-043,SCN-09,2027-01-06T12:13:00,Hyderabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0105,INC-043,SCN-09,2027-01-06T12:15:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0106,INC-044,SCN-02,2027-01-06T13:39:00,Delhi NCR,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0107,INC-044,SCN-02,2027-01-06T13:41:00,Delhi NCR,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0108,INC-044,SCN-02,2027-01-06T13:43:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0109,INC-045,SCN-14,2027-01-06T14:46:00,Ahmedabad,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0110,INC-045,SCN-14,2027-01-06T14:48:00,Ahmedabad,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0111,INC-045,SCN-14,2027-01-06T14:50:00,Ahmedabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0112,INC-046,SCN-06,2027-01-06T15:39:00,Delhi NCR,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0113,INC-046,SCN-06,2027-01-06T15:41:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0114,INC-046,SCN-06,2027-01-06T15:43:00,Delhi NCR,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0115,INC-047,SCN-10,2027-01-06T16:38:00,Ahmedabad,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0116,INC-047,SCN-10,2027-01-06T16:40:00,Ahmedabad,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0117,INC-048,SCN-10,2027-01-06T17:10:00,Delhi NCR,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0118,INC-048,SCN-10,2027-01-06T17:12:00,Delhi NCR,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0119,INC-049,SCN-02,2027-01-06T17:21:00,Ahmedabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0120,INC-049,SCN-02,2027-01-06T17:23:00,Ahmedabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0121,INC-049,SCN-02,2027-01-06T17:25:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0122,INC-050,SCN-28,2027-01-06T17:49:00,Mumbai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0123,INC-050,SCN-28,2027-01-06T17:51:00,Mumbai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0124,INC-051,SCN-13,2027-01-06T18:09:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0125,INC-051,SCN-13,2027-01-06T18:11:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0126,INC-051,SCN-13,2027-01-06T18:13:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0127,INC-052,SCN-22,2027-01-06T19:28:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0128,INC-052,SCN-22,2027-01-06T19:30:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0129,INC-053,SCN-22,2027-01-06T20:13:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0130,INC-053,SCN-22,2027-01-06T20:15:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0131,INC-054,SCN-05,2027-01-06T21:43:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0132,INC-055,SCN-11,2027-01-06T21:57:00,Delhi NCR,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Cleared
+EVT-0133,INC-055,SCN-11,2027-01-06T21:59:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0134,INC-055,SCN-11,2027-01-06T22:01:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0135,INC-056,SCN-18,2027-01-06T22:29:00,Chennai,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0136,INC-056,SCN-18,2027-01-06T22:31:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0137,INC-057,SCN-29,2027-01-06T22:42:00,Hyderabad,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0138,INC-057,SCN-29,2027-01-06T22:44:00,Hyderabad,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Acknowledged
+EVT-0139,INC-057,SCN-29,2027-01-06T22:46:00,Hyderabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0140,INC-058,SCN-15,2027-01-06T23:56:00,Chennai,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0141,INC-058,SCN-15,2027-01-06T23:58:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0142,INC-059,SCN-30,2027-01-07T01:25:00,Mumbai,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0143,INC-059,SCN-30,2027-01-07T01:27:00,Mumbai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0144,INC-060,SCN-04,2027-01-07T01:43:00,Bengaluru,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0145,INC-060,SCN-04,2027-01-07T01:45:00,Bengaluru,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0146,INC-060,SCN-04,2027-01-07T01:47:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0147,INC-061,SCN-23,2027-01-07T02:31:00,Hyderabad,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0148,INC-061,SCN-23,2027-01-07T02:33:00,Hyderabad,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0149,INC-062,SCN-09,2027-01-07T02:42:00,Mumbai,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Cleared
+EVT-0150,INC-062,SCN-09,2027-01-07T02:44:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0151,INC-062,SCN-09,2027-01-07T02:46:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0152,INC-063,SCN-01,2027-01-07T03:29:00,Bengaluru,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Acknowledged
+EVT-0153,INC-063,SCN-01,2027-01-07T03:31:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0154,INC-063,SCN-01,2027-01-07T03:33:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0155,INC-064,SCN-18,2027-01-07T04:28:00,Delhi NCR,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0156,INC-064,SCN-18,2027-01-07T04:30:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0157,INC-065,SCN-29,2027-01-07T04:52:00,Delhi NCR,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0158,INC-065,SCN-29,2027-01-07T04:54:00,Delhi NCR,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0159,INC-065,SCN-29,2027-01-07T04:56:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0160,INC-066,SCN-05,2027-01-07T05:02:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0161,INC-067,SCN-29,2027-01-07T05:12:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0162,INC-067,SCN-29,2027-01-07T05:14:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0163,INC-067,SCN-29,2027-01-07T05:16:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0164,INC-068,SCN-12,2027-01-07T06:28:00,Pune,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0165,INC-068,SCN-12,2027-01-07T06:30:00,Pune,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0166,INC-068,SCN-12,2027-01-07T06:32:00,Pune,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0167,INC-069,SCN-26,2027-01-07T06:55:00,Pune,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0168,INC-069,SCN-26,2027-01-07T06:57:00,Pune,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0169,INC-069,SCN-26,2027-01-07T06:59:00,Pune,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0170,INC-069,SCN-26,2027-01-07T07:01:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0171,INC-069,SCN-26,2027-01-07T07:03:00,Pune,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0172,INC-070,SCN-09,2027-01-07T07:20:00,Mumbai,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Cleared
+EVT-0173,INC-070,SCN-09,2027-01-07T07:22:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0174,INC-070,SCN-09,2027-01-07T07:24:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0175,INC-071,SCN-08,2027-01-07T07:50:00,Ahmedabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Acknowledged
+EVT-0176,INC-071,SCN-08,2027-01-07T07:52:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0177,INC-071,SCN-08,2027-01-07T07:54:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0178,INC-072,SCN-08,2027-01-07T07:58:00,Hyderabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0179,INC-072,SCN-08,2027-01-07T08:00:00,Hyderabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0180,INC-072,SCN-08,2027-01-07T08:02:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0181,INC-073,SCN-28,2027-01-07T08:11:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0182,INC-073,SCN-28,2027-01-07T08:13:00,Chennai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0183,INC-074,SCN-22,2027-01-07T09:24:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0184,INC-074,SCN-22,2027-01-07T09:26:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0185,INC-075,SCN-29,2027-01-07T10:02:00,Bengaluru,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0186,INC-075,SCN-29,2027-01-07T10:04:00,Bengaluru,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0187,INC-075,SCN-29,2027-01-07T10:06:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0188,INC-076,SCN-20,2027-01-07T11:02:00,Kolkata,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0189,INC-076,SCN-20,2027-01-07T11:04:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0190,INC-077,SCN-20,2027-01-07T12:12:00,Mumbai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0191,INC-077,SCN-20,2027-01-07T12:14:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0192,INC-078,SCN-09,2027-01-07T12:22:00,Pune,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Active
+EVT-0193,INC-078,SCN-09,2027-01-07T12:24:00,Pune,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0194,INC-078,SCN-09,2027-01-07T12:26:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0195,INC-079,SCN-14,2027-01-07T12:35:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Acknowledged
+EVT-0196,INC-079,SCN-14,2027-01-07T12:37:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0197,INC-079,SCN-14,2027-01-07T12:39:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0198,INC-080,SCN-17,2027-01-07T13:19:00,Pune,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Acknowledged
+EVT-0199,INC-080,SCN-17,2027-01-07T13:21:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0200,INC-081,SCN-23,2027-01-07T14:01:00,Bengaluru,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0201,INC-081,SCN-23,2027-01-07T14:03:00,Bengaluru,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0202,INC-082,SCN-22,2027-01-07T14:54:00,Bengaluru,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0203,INC-082,SCN-22,2027-01-07T14:56:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0204,INC-083,SCN-18,2027-01-07T14:59:00,Chennai,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Acknowledged
+EVT-0205,INC-083,SCN-18,2027-01-07T15:01:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0206,INC-084,SCN-14,2027-01-07T16:18:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Cleared
+EVT-0207,INC-084,SCN-14,2027-01-07T16:20:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0208,INC-084,SCN-14,2027-01-07T16:22:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0209,INC-085,SCN-22,2027-01-07T16:50:00,Ahmedabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0210,INC-085,SCN-22,2027-01-07T16:52:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0211,INC-086,SCN-10,2027-01-07T18:00:00,Kolkata,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0212,INC-086,SCN-10,2027-01-07T18:02:00,Kolkata,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0213,INC-087,SCN-22,2027-01-07T18:44:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0214,INC-087,SCN-22,2027-01-07T18:46:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0215,INC-088,SCN-01,2027-01-07T18:54:00,Hyderabad,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Cleared
+EVT-0216,INC-088,SCN-01,2027-01-07T18:56:00,Hyderabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0217,INC-088,SCN-01,2027-01-07T18:58:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0218,INC-089,SCN-14,2027-01-07T20:19:00,Hyderabad,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Cleared
+EVT-0219,INC-089,SCN-14,2027-01-07T20:21:00,Hyderabad,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0220,INC-089,SCN-14,2027-01-07T20:23:00,Hyderabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0221,INC-090,SCN-08,2027-01-07T20:42:00,Delhi NCR,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0222,INC-090,SCN-08,2027-01-07T20:44:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0223,INC-090,SCN-08,2027-01-07T20:46:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0224,INC-091,SCN-06,2027-01-07T21:53:00,Ahmedabad,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0225,INC-091,SCN-06,2027-01-07T21:55:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0226,INC-091,SCN-06,2027-01-07T21:57:00,Ahmedabad,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0227,INC-092,SCN-15,2027-01-07T22:15:00,Ahmedabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0228,INC-092,SCN-15,2027-01-07T22:17:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0229,INC-093,SCN-20,2027-01-07T23:24:00,Pune,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0230,INC-093,SCN-20,2027-01-07T23:26:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0231,INC-094,SCN-24,2027-01-08T00:29:00,Ahmedabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0232,INC-094,SCN-24,2027-01-08T00:31:00,Ahmedabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0233,INC-095,SCN-27,2027-01-08T01:55:00,Chennai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0234,INC-095,SCN-27,2027-01-08T01:57:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0235,INC-095,SCN-27,2027-01-08T01:59:00,Chennai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0236,INC-096,SCN-15,2027-01-08T02:09:00,Chennai,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0237,INC-096,SCN-15,2027-01-08T02:11:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0238,INC-097,SCN-11,2027-01-08T02:54:00,Mumbai,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0239,INC-097,SCN-11,2027-01-08T02:56:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0240,INC-097,SCN-11,2027-01-08T02:58:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0241,INC-098,SCN-13,2027-01-08T03:18:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0242,INC-098,SCN-13,2027-01-08T03:20:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0243,INC-098,SCN-13,2027-01-08T03:22:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0244,INC-099,SCN-11,2027-01-08T04:32:00,Ahmedabad,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Cleared
+EVT-0245,INC-099,SCN-11,2027-01-08T04:34:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0246,INC-099,SCN-11,2027-01-08T04:36:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0247,INC-100,SCN-27,2027-01-08T05:30:00,Pune,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0248,INC-100,SCN-27,2027-01-08T05:32:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0249,INC-100,SCN-27,2027-01-08T05:34:00,Pune,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0250,INC-101,SCN-01,2027-01-08T06:20:00,Chennai,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Cleared
+EVT-0251,INC-101,SCN-01,2027-01-08T06:22:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0252,INC-101,SCN-01,2027-01-08T06:24:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0253,INC-102,SCN-16,2027-01-08T06:53:00,Chennai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0254,INC-102,SCN-16,2027-01-08T06:55:00,Chennai,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Cleared
+EVT-0255,INC-102,SCN-16,2027-01-08T06:57:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0256,INC-103,SCN-13,2027-01-08T07:41:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0257,INC-103,SCN-13,2027-01-08T07:43:00,Pune,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0258,INC-103,SCN-13,2027-01-08T07:45:00,Pune,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0259,INC-104,SCN-20,2027-01-08T08:54:00,Delhi NCR,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0260,INC-104,SCN-20,2027-01-08T08:56:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0261,INC-105,SCN-03,2027-01-08T10:21:00,Pune,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0262,INC-105,SCN-03,2027-01-08T10:23:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0263,INC-106,SCN-06,2027-01-08T10:32:00,Chennai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0264,INC-106,SCN-06,2027-01-08T10:34:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0265,INC-106,SCN-06,2027-01-08T10:36:00,Chennai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0266,INC-107,SCN-15,2027-01-08T11:18:00,Kolkata,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0267,INC-107,SCN-15,2027-01-08T11:20:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0268,INC-108,SCN-25,2027-01-08T12:16:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0269,INC-109,SCN-16,2027-01-08T12:23:00,Delhi NCR,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0270,INC-109,SCN-16,2027-01-08T12:25:00,Delhi NCR,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0271,INC-109,SCN-16,2027-01-08T12:27:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0272,INC-110,SCN-25,2027-01-08T13:51:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0273,INC-111,SCN-08,2027-01-08T14:21:00,Delhi NCR,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0274,INC-111,SCN-08,2027-01-08T14:23:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0275,INC-111,SCN-08,2027-01-08T14:25:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0276,INC-112,SCN-16,2027-01-08T15:51:00,Mumbai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0277,INC-112,SCN-16,2027-01-08T15:53:00,Mumbai,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Cleared
+EVT-0278,INC-112,SCN-16,2027-01-08T15:55:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0279,INC-113,SCN-25,2027-01-08T16:43:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0280,INC-114,SCN-25,2027-01-08T17:08:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0281,INC-115,SCN-19,2027-01-08T17:16:00,Chennai,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Cleared
+EVT-0282,INC-115,SCN-19,2027-01-08T17:18:00,Chennai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0283,INC-115,SCN-19,2027-01-08T17:20:00,Chennai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0284,INC-116,SCN-03,2027-01-08T18:36:00,Hyderabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0285,INC-116,SCN-03,2027-01-08T18:38:00,Hyderabad,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0286,INC-117,SCN-28,2027-01-08T19:57:00,Mumbai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0287,INC-117,SCN-28,2027-01-08T19:59:00,Mumbai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0288,INC-118,SCN-18,2027-01-08T20:56:00,Kolkata,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0289,INC-118,SCN-18,2027-01-08T20:58:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0290,INC-119,SCN-01,2027-01-08T21:54:00,Ahmedabad,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Active
+EVT-0291,INC-119,SCN-01,2027-01-08T21:56:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0292,INC-119,SCN-01,2027-01-08T21:58:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0293,INC-120,SCN-21,2027-01-08T22:57:00,Bengaluru,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Cleared
+EVT-0294,INC-120,SCN-21,2027-01-08T22:59:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0295,INC-121,SCN-24,2027-01-09T00:08:00,Chennai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0296,INC-121,SCN-24,2027-01-09T00:10:00,Chennai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0297,INC-122,SCN-14,2027-01-09T01:28:00,Chennai,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Acknowledged
+EVT-0298,INC-122,SCN-14,2027-01-09T01:30:00,Chennai,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0299,INC-122,SCN-14,2027-01-09T01:32:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0300,INC-123,SCN-09,2027-01-09T02:30:00,Hyderabad,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Cleared
+EVT-0301,INC-123,SCN-09,2027-01-09T02:32:00,Hyderabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0302,INC-123,SCN-09,2027-01-09T02:34:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0303,INC-124,SCN-01,2027-01-09T03:38:00,Kolkata,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Active
+EVT-0304,INC-124,SCN-01,2027-01-09T03:40:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0305,INC-124,SCN-01,2027-01-09T03:42:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0306,INC-125,SCN-12,2027-01-09T04:16:00,Kolkata,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Acknowledged
+EVT-0307,INC-125,SCN-12,2027-01-09T04:18:00,Kolkata,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Acknowledged
+EVT-0308,INC-125,SCN-12,2027-01-09T04:20:00,Kolkata,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0309,INC-126,SCN-17,2027-01-09T04:45:00,Mumbai,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0310,INC-126,SCN-17,2027-01-09T04:47:00,Mumbai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0311,INC-127,SCN-16,2027-01-09T06:01:00,Hyderabad,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0312,INC-127,SCN-16,2027-01-09T06:03:00,Hyderabad,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Cleared
+EVT-0313,INC-127,SCN-16,2027-01-09T06:05:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0314,INC-128,SCN-26,2027-01-09T06:08:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0315,INC-128,SCN-26,2027-01-09T06:10:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0316,INC-128,SCN-26,2027-01-09T06:12:00,Mumbai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0317,INC-128,SCN-26,2027-01-09T06:14:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0318,INC-128,SCN-26,2027-01-09T06:16:00,Mumbai,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Acknowledged
+EVT-0319,INC-129,SCN-22,2027-01-09T07:27:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0320,INC-129,SCN-22,2027-01-09T07:29:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0321,INC-130,SCN-14,2027-01-09T08:42:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Acknowledged
+EVT-0322,INC-130,SCN-14,2027-01-09T08:44:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0323,INC-130,SCN-14,2027-01-09T08:46:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0324,INC-131,SCN-10,2027-01-09T09:19:00,Hyderabad,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0325,INC-131,SCN-10,2027-01-09T09:21:00,Hyderabad,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0326,INC-132,SCN-11,2027-01-09T09:39:00,Bengaluru,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0327,INC-132,SCN-11,2027-01-09T09:41:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0328,INC-132,SCN-11,2027-01-09T09:43:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0329,INC-133,SCN-09,2027-01-09T10:59:00,Chennai,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Active
+EVT-0330,INC-133,SCN-09,2027-01-09T11:01:00,Chennai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0331,INC-133,SCN-09,2027-01-09T11:03:00,Chennai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0332,INC-134,SCN-08,2027-01-09T11:50:00,Bengaluru,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Acknowledged
+EVT-0333,INC-134,SCN-08,2027-01-09T11:52:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0334,INC-134,SCN-08,2027-01-09T11:54:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0335,INC-135,SCN-09,2027-01-09T12:00:00,Delhi NCR,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Acknowledged
+EVT-0336,INC-135,SCN-09,2027-01-09T12:02:00,Delhi NCR,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0337,INC-135,SCN-09,2027-01-09T12:04:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0338,INC-136,SCN-04,2027-01-09T12:06:00,Chennai,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0339,INC-136,SCN-04,2027-01-09T12:08:00,Chennai,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0340,INC-136,SCN-04,2027-01-09T12:10:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0341,INC-137,SCN-11,2027-01-09T12:34:00,Delhi NCR,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0342,INC-137,SCN-11,2027-01-09T12:36:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0343,INC-137,SCN-11,2027-01-09T12:38:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0344,INC-138,SCN-27,2027-01-09T12:47:00,Pune,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0345,INC-138,SCN-27,2027-01-09T12:49:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0346,INC-138,SCN-27,2027-01-09T12:51:00,Pune,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0347,INC-139,SCN-05,2027-01-09T13:11:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0348,INC-140,SCN-08,2027-01-09T13:31:00,Pune,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0349,INC-140,SCN-08,2027-01-09T13:33:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0350,INC-140,SCN-08,2027-01-09T13:35:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0351,INC-141,SCN-30,2027-01-09T14:32:00,Chennai,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Cleared
+EVT-0352,INC-141,SCN-30,2027-01-09T14:34:00,Chennai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0353,INC-142,SCN-19,2027-01-09T15:56:00,Delhi NCR,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0354,INC-142,SCN-19,2027-01-09T15:58:00,Delhi NCR,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0355,INC-142,SCN-19,2027-01-09T16:00:00,Delhi NCR,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0356,INC-143,SCN-09,2027-01-09T17:25:00,Mumbai,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Active
+EVT-0357,INC-143,SCN-09,2027-01-09T17:27:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0358,INC-143,SCN-09,2027-01-09T17:29:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0359,INC-144,SCN-18,2027-01-09T17:39:00,Bengaluru,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0360,INC-144,SCN-18,2027-01-09T17:41:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0361,INC-145,SCN-15,2027-01-09T19:00:00,Ahmedabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0362,INC-145,SCN-15,2027-01-09T19:02:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0363,INC-146,SCN-08,2027-01-09T19:41:00,Chennai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0364,INC-146,SCN-08,2027-01-09T19:43:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0365,INC-146,SCN-08,2027-01-09T19:45:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0366,INC-147,SCN-30,2027-01-09T20:19:00,Hyderabad,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Cleared
+EVT-0367,INC-147,SCN-30,2027-01-09T20:21:00,Hyderabad,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0368,INC-148,SCN-18,2027-01-09T20:52:00,Bengaluru,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Acknowledged
+EVT-0369,INC-148,SCN-18,2027-01-09T20:54:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0370,INC-149,SCN-03,2027-01-09T21:04:00,Bengaluru,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0371,INC-149,SCN-03,2027-01-09T21:06:00,Bengaluru,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0372,INC-150,SCN-15,2027-01-09T21:24:00,Ahmedabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0373,INC-150,SCN-15,2027-01-09T21:26:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0374,INC-151,SCN-09,2027-01-09T22:33:00,Ahmedabad,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Cleared
+EVT-0375,INC-151,SCN-09,2027-01-09T22:35:00,Ahmedabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0376,INC-151,SCN-09,2027-01-09T22:37:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0377,INC-152,SCN-29,2027-01-09T23:33:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0378,INC-152,SCN-29,2027-01-09T23:35:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0379,INC-152,SCN-29,2027-01-09T23:37:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0380,INC-153,SCN-08,2027-01-10T00:51:00,Delhi NCR,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Acknowledged
+EVT-0381,INC-153,SCN-08,2027-01-10T00:53:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0382,INC-153,SCN-08,2027-01-10T00:55:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0383,INC-154,SCN-16,2027-01-10T02:02:00,Ahmedabad,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0384,INC-154,SCN-16,2027-01-10T02:04:00,Ahmedabad,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0385,INC-154,SCN-16,2027-01-10T02:06:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0386,INC-155,SCN-21,2027-01-10T03:09:00,Mumbai,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Cleared
+EVT-0387,INC-155,SCN-21,2027-01-10T03:11:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0388,INC-156,SCN-14,2027-01-10T03:56:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0389,INC-156,SCN-14,2027-01-10T03:58:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0390,INC-156,SCN-14,2027-01-10T04:00:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0391,INC-157,SCN-14,2027-01-10T05:04:00,Chennai,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Cleared
+EVT-0392,INC-157,SCN-14,2027-01-10T05:06:00,Chennai,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0393,INC-157,SCN-14,2027-01-10T05:08:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0394,INC-158,SCN-03,2027-01-10T05:49:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0395,INC-158,SCN-03,2027-01-10T05:51:00,Chennai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0396,INC-159,SCN-25,2027-01-10T06:45:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0397,INC-160,SCN-14,2027-01-10T06:56:00,Hyderabad,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Acknowledged
+EVT-0398,INC-160,SCN-14,2027-01-10T06:58:00,Hyderabad,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0399,INC-160,SCN-14,2027-01-10T07:00:00,Hyderabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0400,INC-161,SCN-25,2027-01-10T07:07:00,Hyderabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0401,INC-162,SCN-18,2027-01-10T07:28:00,Chennai,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Cleared
+EVT-0402,INC-162,SCN-18,2027-01-10T07:30:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0403,INC-163,SCN-04,2027-01-10T07:36:00,Hyderabad,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0404,INC-163,SCN-04,2027-01-10T07:38:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0405,INC-163,SCN-04,2027-01-10T07:40:00,Hyderabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0406,INC-164,SCN-18,2027-01-10T08:33:00,Mumbai,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0407,INC-164,SCN-18,2027-01-10T08:35:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0408,INC-165,SCN-15,2027-01-10T08:53:00,Bengaluru,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0409,INC-165,SCN-15,2027-01-10T08:55:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0410,INC-166,SCN-17,2027-01-10T09:32:00,Pune,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0411,INC-166,SCN-17,2027-01-10T09:34:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0412,INC-167,SCN-08,2027-01-10T10:35:00,Bengaluru,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0413,INC-167,SCN-08,2027-01-10T10:37:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0414,INC-167,SCN-08,2027-01-10T10:39:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0415,INC-168,SCN-28,2027-01-10T10:48:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0416,INC-168,SCN-28,2027-01-10T10:50:00,Chennai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0417,INC-169,SCN-30,2027-01-10T11:57:00,Chennai,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0418,INC-169,SCN-30,2027-01-10T11:59:00,Chennai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0419,INC-170,SCN-24,2027-01-10T12:40:00,Ahmedabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0420,INC-170,SCN-24,2027-01-10T12:42:00,Ahmedabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0421,INC-171,SCN-18,2027-01-10T13:46:00,Kolkata,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Acknowledged
+EVT-0422,INC-171,SCN-18,2027-01-10T13:48:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0423,INC-172,SCN-15,2027-01-10T14:32:00,Hyderabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0424,INC-172,SCN-15,2027-01-10T14:34:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0425,INC-173,SCN-08,2027-01-10T15:29:00,Delhi NCR,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Acknowledged
+EVT-0426,INC-173,SCN-08,2027-01-10T15:31:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0427,INC-173,SCN-08,2027-01-10T15:33:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0428,INC-174,SCN-13,2027-01-10T16:58:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0429,INC-174,SCN-13,2027-01-10T17:00:00,Bengaluru,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0430,INC-174,SCN-13,2027-01-10T17:02:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0431,INC-175,SCN-17,2027-01-10T18:18:00,Kolkata,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0432,INC-175,SCN-17,2027-01-10T18:20:00,Kolkata,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0433,INC-176,SCN-04,2027-01-10T19:30:00,Ahmedabad,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0434,INC-176,SCN-04,2027-01-10T19:32:00,Ahmedabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0435,INC-176,SCN-04,2027-01-10T19:34:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0436,INC-177,SCN-28,2027-01-10T20:58:00,Bengaluru,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0437,INC-177,SCN-28,2027-01-10T21:00:00,Bengaluru,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0438,INC-178,SCN-26,2027-01-10T21:36:00,Kolkata,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0439,INC-178,SCN-26,2027-01-10T21:38:00,Kolkata,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0440,INC-178,SCN-26,2027-01-10T21:40:00,Kolkata,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0441,INC-178,SCN-26,2027-01-10T21:42:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0442,INC-178,SCN-26,2027-01-10T21:44:00,Kolkata,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Acknowledged
+EVT-0443,INC-179,SCN-21,2027-01-10T22:43:00,Delhi NCR,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Active
+EVT-0444,INC-179,SCN-21,2027-01-10T22:45:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0445,INC-180,SCN-21,2027-01-10T23:24:00,Hyderabad,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Active
+EVT-0446,INC-180,SCN-21,2027-01-10T23:26:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0447,INC-181,SCN-04,2027-01-11T00:50:00,Mumbai,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0448,INC-181,SCN-04,2027-01-11T00:52:00,Mumbai,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0449,INC-181,SCN-04,2027-01-11T00:54:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0450,INC-182,SCN-29,2027-01-11T00:58:00,Delhi NCR,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0451,INC-182,SCN-29,2027-01-11T01:00:00,Delhi NCR,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0452,INC-182,SCN-29,2027-01-11T01:02:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0453,INC-183,SCN-12,2027-01-11T01:50:00,Pune,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0454,INC-183,SCN-12,2027-01-11T01:52:00,Pune,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0455,INC-183,SCN-12,2027-01-11T01:54:00,Pune,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0456,INC-184,SCN-19,2027-01-11T02:18:00,Bengaluru,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0457,INC-184,SCN-19,2027-01-11T02:20:00,Bengaluru,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0458,INC-184,SCN-19,2027-01-11T02:22:00,Bengaluru,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0459,INC-185,SCN-20,2027-01-11T02:53:00,Ahmedabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0460,INC-185,SCN-20,2027-01-11T02:55:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0461,INC-186,SCN-15,2027-01-11T04:19:00,Chennai,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0462,INC-186,SCN-15,2027-01-11T04:21:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0463,INC-187,SCN-22,2027-01-11T04:25:00,Ahmedabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0464,INC-187,SCN-22,2027-01-11T04:27:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0465,INC-188,SCN-03,2027-01-11T05:26:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0466,INC-188,SCN-03,2027-01-11T05:28:00,Kolkata,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0467,INC-189,SCN-23,2027-01-11T06:03:00,Ahmedabad,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0468,INC-189,SCN-23,2027-01-11T06:05:00,Ahmedabad,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0469,INC-190,SCN-13,2027-01-11T07:09:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0470,INC-190,SCN-13,2027-01-11T07:11:00,Mumbai,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0471,INC-190,SCN-13,2027-01-11T07:13:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0472,INC-191,SCN-19,2027-01-11T07:51:00,Chennai,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0473,INC-191,SCN-19,2027-01-11T07:53:00,Chennai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0474,INC-191,SCN-19,2027-01-11T07:55:00,Chennai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0475,INC-192,SCN-01,2027-01-11T09:08:00,Delhi NCR,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Cleared
+EVT-0476,INC-192,SCN-01,2027-01-11T09:10:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0477,INC-192,SCN-01,2027-01-11T09:12:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0478,INC-193,SCN-20,2027-01-11T09:58:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0479,INC-193,SCN-20,2027-01-11T10:00:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0480,INC-194,SCN-22,2027-01-11T11:27:00,Bengaluru,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0481,INC-194,SCN-22,2027-01-11T11:29:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0482,INC-195,SCN-10,2027-01-11T12:28:00,Delhi NCR,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Acknowledged
+EVT-0483,INC-195,SCN-10,2027-01-11T12:30:00,Delhi NCR,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0484,INC-196,SCN-03,2027-01-11T13:10:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0485,INC-196,SCN-03,2027-01-11T13:12:00,Kolkata,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0486,INC-197,SCN-07,2027-01-11T13:31:00,Kolkata,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Acknowledged
+EVT-0487,INC-197,SCN-07,2027-01-11T13:33:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0488,INC-197,SCN-07,2027-01-11T13:35:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0489,INC-198,SCN-30,2027-01-11T14:37:00,Chennai,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Acknowledged
+EVT-0490,INC-198,SCN-30,2027-01-11T14:39:00,Chennai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0491,INC-199,SCN-15,2027-01-11T14:51:00,Bengaluru,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0492,INC-199,SCN-15,2027-01-11T14:53:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0493,INC-200,SCN-28,2027-01-11T16:07:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0494,INC-200,SCN-28,2027-01-11T16:09:00,Kolkata,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0495,INC-201,SCN-01,2027-01-11T16:45:00,Mumbai,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Cleared
+EVT-0496,INC-201,SCN-01,2027-01-11T16:47:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0497,INC-201,SCN-01,2027-01-11T16:49:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0498,INC-202,SCN-19,2027-01-11T17:38:00,Kolkata,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0499,INC-202,SCN-19,2027-01-11T17:40:00,Kolkata,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0500,INC-202,SCN-19,2027-01-11T17:42:00,Kolkata,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0501,INC-203,SCN-01,2027-01-11T19:02:00,Kolkata,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Active
+EVT-0502,INC-203,SCN-01,2027-01-11T19:04:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0503,INC-203,SCN-01,2027-01-11T19:06:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0504,INC-204,SCN-30,2027-01-11T19:45:00,Pune,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0505,INC-204,SCN-30,2027-01-11T19:47:00,Pune,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0506,INC-205,SCN-02,2027-01-11T19:54:00,Chennai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0507,INC-205,SCN-02,2027-01-11T19:56:00,Chennai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0508,INC-205,SCN-02,2027-01-11T19:58:00,Chennai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0509,INC-206,SCN-08,2027-01-11T21:07:00,Bengaluru,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0510,INC-206,SCN-08,2027-01-11T21:09:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0511,INC-206,SCN-08,2027-01-11T21:11:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0512,INC-207,SCN-22,2027-01-11T22:21:00,Pune,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0513,INC-207,SCN-22,2027-01-11T22:23:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0514,INC-208,SCN-21,2027-01-11T22:38:00,Ahmedabad,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Cleared
+EVT-0515,INC-208,SCN-21,2027-01-11T22:40:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0516,INC-209,SCN-02,2027-01-11T23:30:00,Hyderabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0517,INC-209,SCN-02,2027-01-11T23:32:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0518,INC-209,SCN-02,2027-01-11T23:34:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0519,INC-210,SCN-28,2027-01-12T00:21:00,Mumbai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0520,INC-210,SCN-28,2027-01-12T00:23:00,Mumbai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0521,INC-211,SCN-02,2027-01-12T01:16:00,Chennai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0522,INC-211,SCN-02,2027-01-12T01:18:00,Chennai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0523,INC-211,SCN-02,2027-01-12T01:20:00,Chennai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0524,INC-212,SCN-03,2027-01-12T02:45:00,Hyderabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0525,INC-212,SCN-03,2027-01-12T02:47:00,Hyderabad,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0526,INC-213,SCN-26,2027-01-12T03:32:00,Hyderabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0527,INC-213,SCN-26,2027-01-12T03:34:00,Hyderabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0528,INC-213,SCN-26,2027-01-12T03:36:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0529,INC-213,SCN-26,2027-01-12T03:38:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0530,INC-213,SCN-26,2027-01-12T03:40:00,Hyderabad,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0531,INC-214,SCN-27,2027-01-12T04:06:00,Kolkata,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0532,INC-214,SCN-27,2027-01-12T04:08:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0533,INC-214,SCN-27,2027-01-12T04:10:00,Kolkata,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0534,INC-215,SCN-28,2027-01-12T04:29:00,Bengaluru,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0535,INC-215,SCN-28,2027-01-12T04:31:00,Bengaluru,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0536,INC-216,SCN-04,2027-01-12T05:58:00,Delhi NCR,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0537,INC-216,SCN-04,2027-01-12T06:00:00,Delhi NCR,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0538,INC-216,SCN-04,2027-01-12T06:02:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0539,INC-217,SCN-26,2027-01-12T06:33:00,Kolkata,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0540,INC-217,SCN-26,2027-01-12T06:35:00,Kolkata,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0541,INC-217,SCN-26,2027-01-12T06:37:00,Kolkata,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0542,INC-217,SCN-26,2027-01-12T06:39:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0543,INC-217,SCN-26,2027-01-12T06:41:00,Kolkata,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0544,INC-218,SCN-24,2027-01-12T07:31:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0545,INC-218,SCN-24,2027-01-12T07:33:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0546,INC-219,SCN-15,2027-01-12T08:22:00,Mumbai,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0547,INC-219,SCN-15,2027-01-12T08:24:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0548,INC-220,SCN-20,2027-01-12T08:32:00,Chennai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0549,INC-220,SCN-20,2027-01-12T08:34:00,Chennai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0550,INC-221,SCN-02,2027-01-12T09:38:00,Pune,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0551,INC-221,SCN-02,2027-01-12T09:40:00,Pune,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0552,INC-221,SCN-02,2027-01-12T09:42:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0553,INC-222,SCN-23,2027-01-12T10:39:00,Mumbai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0554,INC-222,SCN-23,2027-01-12T10:41:00,Mumbai,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Acknowledged
+EVT-0555,INC-223,SCN-20,2027-01-12T11:02:00,Mumbai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0556,INC-223,SCN-20,2027-01-12T11:04:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0557,INC-224,SCN-20,2027-01-12T12:28:00,Kolkata,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0558,INC-224,SCN-20,2027-01-12T12:30:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0559,INC-225,SCN-15,2027-01-12T13:37:00,Pune,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0560,INC-225,SCN-15,2027-01-12T13:39:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0561,INC-226,SCN-28,2027-01-12T15:05:00,Hyderabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0562,INC-226,SCN-28,2027-01-12T15:07:00,Hyderabad,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0563,INC-227,SCN-29,2027-01-12T15:39:00,Pune,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0564,INC-227,SCN-29,2027-01-12T15:41:00,Pune,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Cleared
+EVT-0565,INC-227,SCN-29,2027-01-12T15:43:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0566,INC-228,SCN-14,2027-01-12T15:56:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Cleared
+EVT-0567,INC-228,SCN-14,2027-01-12T15:58:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0568,INC-228,SCN-14,2027-01-12T16:00:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0569,INC-229,SCN-12,2027-01-12T16:20:00,Ahmedabad,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0570,INC-229,SCN-12,2027-01-12T16:22:00,Ahmedabad,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0571,INC-229,SCN-12,2027-01-12T16:24:00,Ahmedabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0572,INC-230,SCN-03,2027-01-12T17:20:00,Mumbai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0573,INC-230,SCN-03,2027-01-12T17:22:00,Mumbai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0574,INC-231,SCN-18,2027-01-12T17:32:00,Kolkata,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0575,INC-231,SCN-18,2027-01-12T17:34:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0576,INC-232,SCN-12,2027-01-12T19:02:00,Pune,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0577,INC-232,SCN-12,2027-01-12T19:04:00,Pune,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Acknowledged
+EVT-0578,INC-232,SCN-12,2027-01-12T19:06:00,Pune,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Acknowledged
+EVT-0579,INC-233,SCN-12,2027-01-12T19:20:00,Hyderabad,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0580,INC-233,SCN-12,2027-01-12T19:22:00,Hyderabad,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Cleared
+EVT-0581,INC-233,SCN-12,2027-01-12T19:24:00,Hyderabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0582,INC-234,SCN-28,2027-01-12T19:38:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0583,INC-234,SCN-28,2027-01-12T19:40:00,Kolkata,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0584,INC-235,SCN-25,2027-01-12T20:18:00,Hyderabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0585,INC-236,SCN-28,2027-01-12T21:34:00,Delhi NCR,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0586,INC-236,SCN-28,2027-01-12T21:36:00,Delhi NCR,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0587,INC-237,SCN-06,2027-01-12T22:13:00,Chennai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0588,INC-237,SCN-06,2027-01-12T22:15:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0589,INC-237,SCN-06,2027-01-12T22:17:00,Chennai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0590,INC-238,SCN-06,2027-01-12T22:36:00,Pune,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0591,INC-238,SCN-06,2027-01-12T22:38:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0592,INC-238,SCN-06,2027-01-12T22:40:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0593,INC-239,SCN-03,2027-01-12T23:48:00,Hyderabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0594,INC-239,SCN-03,2027-01-12T23:50:00,Hyderabad,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0595,INC-240,SCN-15,2027-01-13T00:36:00,Bengaluru,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0596,INC-240,SCN-15,2027-01-13T00:38:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0597,INC-241,SCN-24,2027-01-13T01:22:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0598,INC-241,SCN-24,2027-01-13T01:24:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0599,INC-242,SCN-06,2027-01-13T02:46:00,Delhi NCR,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0600,INC-242,SCN-06,2027-01-13T02:48:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0601,INC-242,SCN-06,2027-01-13T02:50:00,Delhi NCR,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0602,INC-243,SCN-22,2027-01-13T03:45:00,Ahmedabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0603,INC-243,SCN-22,2027-01-13T03:47:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0604,INC-244,SCN-09,2027-01-13T04:17:00,Mumbai,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Acknowledged
+EVT-0605,INC-244,SCN-09,2027-01-13T04:19:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0606,INC-244,SCN-09,2027-01-13T04:21:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0607,INC-245,SCN-10,2027-01-13T05:37:00,Ahmedabad,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Acknowledged
+EVT-0608,INC-245,SCN-10,2027-01-13T05:39:00,Ahmedabad,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0609,INC-246,SCN-08,2027-01-13T06:32:00,Delhi NCR,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0610,INC-246,SCN-08,2027-01-13T06:34:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0611,INC-246,SCN-08,2027-01-13T06:36:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0612,INC-247,SCN-07,2027-01-13T06:54:00,Chennai,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Acknowledged
+EVT-0613,INC-247,SCN-07,2027-01-13T06:56:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0614,INC-247,SCN-07,2027-01-13T06:58:00,Chennai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0615,INC-248,SCN-01,2027-01-13T08:02:00,Pune,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Active
+EVT-0616,INC-248,SCN-01,2027-01-13T08:04:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0617,INC-248,SCN-01,2027-01-13T08:06:00,Pune,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0618,INC-249,SCN-18,2027-01-13T08:36:00,Kolkata,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0619,INC-249,SCN-18,2027-01-13T08:38:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0620,INC-250,SCN-28,2027-01-13T08:46:00,Pune,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0621,INC-250,SCN-28,2027-01-13T08:48:00,Pune,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Cleared
+EVT-0622,INC-251,SCN-30,2027-01-13T09:00:00,Kolkata,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Cleared
+EVT-0623,INC-251,SCN-30,2027-01-13T09:02:00,Kolkata,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0624,INC-252,SCN-23,2027-01-13T10:26:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0625,INC-252,SCN-23,2027-01-13T10:28:00,Pune,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0626,INC-253,SCN-13,2027-01-13T10:33:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0627,INC-253,SCN-13,2027-01-13T10:35:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0628,INC-253,SCN-13,2027-01-13T10:37:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0629,INC-254,SCN-03,2027-01-13T11:33:00,Mumbai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0630,INC-254,SCN-03,2027-01-13T11:35:00,Mumbai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0631,INC-255,SCN-19,2027-01-13T12:29:00,Mumbai,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Cleared
+EVT-0632,INC-255,SCN-19,2027-01-13T12:31:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0633,INC-255,SCN-19,2027-01-13T12:33:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0634,INC-256,SCN-08,2027-01-13T13:16:00,Bengaluru,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0635,INC-256,SCN-08,2027-01-13T13:18:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0636,INC-256,SCN-08,2027-01-13T13:20:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0637,INC-257,SCN-29,2027-01-13T14:05:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0638,INC-257,SCN-29,2027-01-13T14:07:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0639,INC-257,SCN-29,2027-01-13T14:09:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0640,INC-258,SCN-05,2027-01-13T14:42:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0641,INC-259,SCN-20,2027-01-13T15:06:00,Mumbai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0642,INC-259,SCN-20,2027-01-13T15:08:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0643,INC-260,SCN-15,2027-01-13T16:23:00,Ahmedabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0644,INC-260,SCN-15,2027-01-13T16:25:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0645,INC-261,SCN-05,2027-01-13T17:24:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0646,INC-262,SCN-15,2027-01-13T18:49:00,Chennai,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0647,INC-262,SCN-15,2027-01-13T18:51:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0648,INC-263,SCN-12,2027-01-13T19:58:00,Mumbai,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Acknowledged
+EVT-0649,INC-263,SCN-12,2027-01-13T20:00:00,Mumbai,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Cleared
+EVT-0650,INC-263,SCN-12,2027-01-13T20:02:00,Mumbai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0651,INC-264,SCN-02,2027-01-13T20:10:00,Kolkata,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0652,INC-264,SCN-02,2027-01-13T20:12:00,Kolkata,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0653,INC-264,SCN-02,2027-01-13T20:14:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0654,INC-265,SCN-20,2027-01-13T21:31:00,Pune,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0655,INC-265,SCN-20,2027-01-13T21:33:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0656,INC-266,SCN-15,2027-01-13T22:49:00,Hyderabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0657,INC-266,SCN-15,2027-01-13T22:51:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0658,INC-267,SCN-17,2027-01-13T23:13:00,Delhi NCR,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0659,INC-267,SCN-17,2027-01-13T23:15:00,Delhi NCR,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0660,INC-268,SCN-26,2027-01-14T00:01:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0661,INC-268,SCN-26,2027-01-14T00:03:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0662,INC-268,SCN-26,2027-01-14T00:05:00,Mumbai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0663,INC-268,SCN-26,2027-01-14T00:07:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0664,INC-268,SCN-26,2027-01-14T00:09:00,Mumbai,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Cleared
+EVT-0665,INC-269,SCN-17,2027-01-14T01:12:00,Bengaluru,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Acknowledged
+EVT-0666,INC-269,SCN-17,2027-01-14T01:14:00,Bengaluru,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0667,INC-270,SCN-30,2027-01-14T01:53:00,Pune,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Cleared
+EVT-0668,INC-270,SCN-30,2027-01-14T01:55:00,Pune,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0669,INC-271,SCN-22,2027-01-14T03:14:00,Delhi NCR,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0670,INC-271,SCN-22,2027-01-14T03:16:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0671,INC-272,SCN-11,2027-01-14T03:31:00,Pune,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0672,INC-272,SCN-11,2027-01-14T03:33:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0673,INC-272,SCN-11,2027-01-14T03:35:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0674,INC-273,SCN-11,2027-01-14T03:46:00,Bengaluru,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0675,INC-273,SCN-11,2027-01-14T03:48:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0676,INC-273,SCN-11,2027-01-14T03:50:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0677,INC-274,SCN-05,2027-01-14T05:07:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0678,INC-275,SCN-18,2027-01-14T06:00:00,Kolkata,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Active
+EVT-0679,INC-275,SCN-18,2027-01-14T06:02:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0680,INC-276,SCN-21,2027-01-14T07:30:00,Pune,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Acknowledged
+EVT-0681,INC-276,SCN-21,2027-01-14T07:32:00,Pune,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0682,INC-277,SCN-12,2027-01-14T08:14:00,Bengaluru,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0683,INC-277,SCN-12,2027-01-14T08:16:00,Bengaluru,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Acknowledged
+EVT-0684,INC-277,SCN-12,2027-01-14T08:18:00,Bengaluru,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0685,INC-278,SCN-07,2027-01-14T08:47:00,Bengaluru,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Active
+EVT-0686,INC-278,SCN-07,2027-01-14T08:49:00,Bengaluru,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0687,INC-278,SCN-07,2027-01-14T08:51:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0688,INC-279,SCN-28,2027-01-14T09:04:00,Delhi NCR,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0689,INC-279,SCN-28,2027-01-14T09:06:00,Delhi NCR,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0690,INC-280,SCN-20,2027-01-14T09:57:00,Bengaluru,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0691,INC-280,SCN-20,2027-01-14T09:59:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0692,INC-281,SCN-27,2027-01-14T11:21:00,Bengaluru,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0693,INC-281,SCN-27,2027-01-14T11:23:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0694,INC-281,SCN-27,2027-01-14T11:25:00,Bengaluru,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0695,INC-282,SCN-12,2027-01-14T11:56:00,Ahmedabad,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Acknowledged
+EVT-0696,INC-282,SCN-12,2027-01-14T11:58:00,Ahmedabad,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Cleared
+EVT-0697,INC-282,SCN-12,2027-01-14T12:00:00,Ahmedabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0698,INC-283,SCN-18,2027-01-14T12:31:00,Chennai,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Cleared
+EVT-0699,INC-283,SCN-18,2027-01-14T12:33:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0700,INC-284,SCN-12,2027-01-14T13:49:00,Ahmedabad,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Cleared
+EVT-0701,INC-284,SCN-12,2027-01-14T13:51:00,Ahmedabad,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Acknowledged
+EVT-0702,INC-284,SCN-12,2027-01-14T13:53:00,Ahmedabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0703,INC-285,SCN-17,2027-01-14T15:01:00,Pune,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0704,INC-285,SCN-17,2027-01-14T15:03:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0705,INC-286,SCN-26,2027-01-14T16:23:00,Bengaluru,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0706,INC-286,SCN-26,2027-01-14T16:25:00,Bengaluru,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0707,INC-286,SCN-26,2027-01-14T16:27:00,Bengaluru,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0708,INC-286,SCN-26,2027-01-14T16:29:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0709,INC-286,SCN-26,2027-01-14T16:31:00,Bengaluru,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0710,INC-287,SCN-23,2027-01-14T17:34:00,Mumbai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0711,INC-287,SCN-23,2027-01-14T17:36:00,Mumbai,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0712,INC-288,SCN-25,2027-01-14T17:59:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0713,INC-289,SCN-29,2027-01-14T19:09:00,Bengaluru,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0714,INC-289,SCN-29,2027-01-14T19:11:00,Bengaluru,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0715,INC-289,SCN-29,2027-01-14T19:13:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0716,INC-290,SCN-27,2027-01-14T20:11:00,Kolkata,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0717,INC-290,SCN-27,2027-01-14T20:13:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0718,INC-290,SCN-27,2027-01-14T20:15:00,Kolkata,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0719,INC-291,SCN-13,2027-01-14T21:20:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0720,INC-291,SCN-13,2027-01-14T21:22:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0721,INC-291,SCN-13,2027-01-14T21:24:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0722,INC-292,SCN-12,2027-01-14T21:53:00,Delhi NCR,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Acknowledged
+EVT-0723,INC-292,SCN-12,2027-01-14T21:55:00,Delhi NCR,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0724,INC-292,SCN-12,2027-01-14T21:57:00,Delhi NCR,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Acknowledged
+EVT-0725,INC-293,SCN-26,2027-01-14T22:16:00,Bengaluru,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0726,INC-293,SCN-26,2027-01-14T22:18:00,Bengaluru,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0727,INC-293,SCN-26,2027-01-14T22:20:00,Bengaluru,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0728,INC-293,SCN-26,2027-01-14T22:22:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0729,INC-293,SCN-26,2027-01-14T22:24:00,Bengaluru,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Cleared
+EVT-0730,INC-294,SCN-15,2027-01-14T23:39:00,Delhi NCR,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Active
+EVT-0731,INC-294,SCN-15,2027-01-14T23:41:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0732,INC-295,SCN-09,2027-01-15T00:11:00,Bengaluru,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Cleared
+EVT-0733,INC-295,SCN-09,2027-01-15T00:13:00,Bengaluru,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0734,INC-295,SCN-09,2027-01-15T00:15:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0735,INC-296,SCN-08,2027-01-15T00:54:00,Mumbai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0736,INC-296,SCN-08,2027-01-15T00:56:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0737,INC-296,SCN-08,2027-01-15T00:58:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0738,INC-297,SCN-21,2027-01-15T02:18:00,Ahmedabad,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Active
+EVT-0739,INC-297,SCN-21,2027-01-15T02:20:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0740,INC-298,SCN-27,2027-01-15T03:26:00,Delhi NCR,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0741,INC-298,SCN-27,2027-01-15T03:28:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0742,INC-298,SCN-27,2027-01-15T03:30:00,Delhi NCR,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0743,INC-299,SCN-14,2027-01-15T03:31:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0744,INC-299,SCN-14,2027-01-15T03:33:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0745,INC-299,SCN-14,2027-01-15T03:35:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0746,INC-300,SCN-22,2027-01-15T05:01:00,Mumbai,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0747,INC-300,SCN-22,2027-01-15T05:03:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0748,INC-301,SCN-17,2027-01-15T06:15:00,Delhi NCR,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0749,INC-301,SCN-17,2027-01-15T06:17:00,Delhi NCR,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0750,INC-302,SCN-02,2027-01-15T07:41:00,Pune,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0751,INC-302,SCN-02,2027-01-15T07:43:00,Pune,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0752,INC-302,SCN-02,2027-01-15T07:45:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0753,INC-303,SCN-12,2027-01-15T07:54:00,Kolkata,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0754,INC-303,SCN-12,2027-01-15T07:56:00,Kolkata,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0755,INC-303,SCN-12,2027-01-15T07:58:00,Kolkata,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Acknowledged
+EVT-0756,INC-304,SCN-05,2027-01-15T08:04:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0757,INC-305,SCN-27,2027-01-15T09:31:00,Bengaluru,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0758,INC-305,SCN-27,2027-01-15T09:33:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0759,INC-305,SCN-27,2027-01-15T09:35:00,Bengaluru,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0760,INC-306,SCN-26,2027-01-15T09:53:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0761,INC-306,SCN-26,2027-01-15T09:55:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0762,INC-306,SCN-26,2027-01-15T09:57:00,Mumbai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0763,INC-306,SCN-26,2027-01-15T09:59:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0764,INC-306,SCN-26,2027-01-15T10:01:00,Mumbai,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0765,INC-307,SCN-26,2027-01-15T10:23:00,Delhi NCR,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0766,INC-307,SCN-26,2027-01-15T10:25:00,Delhi NCR,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0767,INC-307,SCN-26,2027-01-15T10:27:00,Delhi NCR,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0768,INC-307,SCN-26,2027-01-15T10:29:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0769,INC-307,SCN-26,2027-01-15T10:31:00,Delhi NCR,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Acknowledged
+EVT-0770,INC-308,SCN-02,2027-01-15T11:50:00,Hyderabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0771,INC-308,SCN-02,2027-01-15T11:52:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0772,INC-308,SCN-02,2027-01-15T11:54:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0773,INC-309,SCN-28,2027-01-15T13:18:00,Kolkata,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0774,INC-309,SCN-28,2027-01-15T13:20:00,Kolkata,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0775,INC-310,SCN-26,2027-01-15T14:10:00,Pune,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0776,INC-310,SCN-26,2027-01-15T14:12:00,Pune,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0777,INC-310,SCN-26,2027-01-15T14:14:00,Pune,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0778,INC-310,SCN-26,2027-01-15T14:16:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0779,INC-310,SCN-26,2027-01-15T14:18:00,Pune,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0780,INC-311,SCN-16,2027-01-15T15:18:00,Kolkata,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0781,INC-311,SCN-16,2027-01-15T15:20:00,Kolkata,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0782,INC-311,SCN-16,2027-01-15T15:22:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0783,INC-312,SCN-03,2027-01-15T16:18:00,Bengaluru,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0784,INC-312,SCN-03,2027-01-15T16:20:00,Bengaluru,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0785,INC-313,SCN-04,2027-01-15T16:33:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0786,INC-313,SCN-04,2027-01-15T16:35:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0787,INC-313,SCN-04,2027-01-15T16:37:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0788,INC-314,SCN-20,2027-01-15T17:32:00,Bengaluru,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0789,INC-314,SCN-20,2027-01-15T17:34:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0790,INC-315,SCN-15,2027-01-15T17:42:00,Kolkata,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0791,INC-315,SCN-15,2027-01-15T17:44:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0792,INC-316,SCN-21,2027-01-15T17:54:00,Mumbai,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Cleared
+EVT-0793,INC-316,SCN-21,2027-01-15T17:56:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0794,INC-317,SCN-17,2027-01-15T18:19:00,Delhi NCR,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0795,INC-317,SCN-17,2027-01-15T18:21:00,Delhi NCR,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0796,INC-318,SCN-02,2027-01-15T18:40:00,Mumbai,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0797,INC-318,SCN-02,2027-01-15T18:42:00,Mumbai,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0798,INC-318,SCN-02,2027-01-15T18:44:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0799,INC-319,SCN-13,2027-01-15T19:57:00,Delhi NCR,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0800,INC-319,SCN-13,2027-01-15T19:59:00,Delhi NCR,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0801,INC-319,SCN-13,2027-01-15T20:01:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0802,INC-320,SCN-12,2027-01-15T20:58:00,Mumbai,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Active
+EVT-0803,INC-320,SCN-12,2027-01-15T21:00:00,Mumbai,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Acknowledged
+EVT-0804,INC-320,SCN-12,2027-01-15T21:02:00,Mumbai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0805,INC-321,SCN-11,2027-01-15T22:26:00,Chennai,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0806,INC-321,SCN-11,2027-01-15T22:28:00,Chennai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0807,INC-321,SCN-11,2027-01-15T22:30:00,Chennai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0808,INC-322,SCN-24,2027-01-15T22:54:00,Ahmedabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0809,INC-322,SCN-24,2027-01-15T22:56:00,Ahmedabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0810,INC-323,SCN-09,2027-01-15T23:32:00,Ahmedabad,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Active
+EVT-0811,INC-323,SCN-09,2027-01-15T23:34:00,Ahmedabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0812,INC-323,SCN-09,2027-01-15T23:36:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0813,INC-324,SCN-07,2027-01-15T23:52:00,Bengaluru,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Active
+EVT-0814,INC-324,SCN-07,2027-01-15T23:54:00,Bengaluru,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0815,INC-324,SCN-07,2027-01-15T23:56:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0816,INC-325,SCN-29,2027-01-16T00:53:00,Mumbai,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0817,INC-325,SCN-29,2027-01-16T00:55:00,Mumbai,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Acknowledged
+EVT-0818,INC-325,SCN-29,2027-01-16T00:57:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0819,INC-326,SCN-18,2027-01-16T02:07:00,Chennai,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Acknowledged
+EVT-0820,INC-326,SCN-18,2027-01-16T02:09:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0821,INC-327,SCN-23,2027-01-16T03:33:00,Bengaluru,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0822,INC-327,SCN-23,2027-01-16T03:35:00,Bengaluru,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0823,INC-328,SCN-04,2027-01-16T04:03:00,Bengaluru,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0824,INC-328,SCN-04,2027-01-16T04:05:00,Bengaluru,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Cleared
+EVT-0825,INC-328,SCN-04,2027-01-16T04:07:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0826,INC-329,SCN-12,2027-01-16T05:18:00,Kolkata,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Cleared
+EVT-0827,INC-329,SCN-12,2027-01-16T05:20:00,Kolkata,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0828,INC-329,SCN-12,2027-01-16T05:22:00,Kolkata,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0829,INC-330,SCN-03,2027-01-16T06:02:00,Pune,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0830,INC-330,SCN-03,2027-01-16T06:04:00,Pune,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0831,INC-331,SCN-25,2027-01-16T06:59:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0832,INC-332,SCN-11,2027-01-16T08:26:00,Mumbai,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Cleared
+EVT-0833,INC-332,SCN-11,2027-01-16T08:28:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0834,INC-332,SCN-11,2027-01-16T08:30:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0835,INC-333,SCN-05,2027-01-16T09:41:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0836,INC-334,SCN-14,2027-01-16T10:50:00,Delhi NCR,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0837,INC-334,SCN-14,2027-01-16T10:52:00,Delhi NCR,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0838,INC-334,SCN-14,2027-01-16T10:54:00,Delhi NCR,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Acknowledged
+EVT-0839,INC-335,SCN-06,2027-01-16T11:15:00,Kolkata,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Active
+EVT-0840,INC-335,SCN-06,2027-01-16T11:17:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0841,INC-335,SCN-06,2027-01-16T11:19:00,Kolkata,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0842,INC-336,SCN-28,2027-01-16T11:30:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0843,INC-336,SCN-28,2027-01-16T11:32:00,Chennai,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0844,INC-337,SCN-05,2027-01-16T12:55:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0845,INC-338,SCN-17,2027-01-16T14:22:00,Bengaluru,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0846,INC-338,SCN-17,2027-01-16T14:24:00,Bengaluru,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active
+EVT-0847,INC-339,SCN-22,2027-01-16T15:46:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0848,INC-339,SCN-22,2027-01-16T15:48:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0849,INC-340,SCN-03,2027-01-16T15:56:00,Chennai,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0850,INC-340,SCN-03,2027-01-16T15:58:00,Chennai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0851,INC-341,SCN-20,2027-01-16T17:22:00,Delhi NCR,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0852,INC-341,SCN-20,2027-01-16T17:24:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0853,INC-342,SCN-21,2027-01-16T18:05:00,Ahmedabad,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Active
+EVT-0854,INC-342,SCN-21,2027-01-16T18:07:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0855,INC-343,SCN-10,2027-01-16T19:08:00,Mumbai,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0856,INC-343,SCN-10,2027-01-16T19:10:00,Mumbai,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Active
+EVT-0857,INC-344,SCN-15,2027-01-16T20:06:00,Ahmedabad,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0858,INC-344,SCN-15,2027-01-16T20:08:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0859,INC-345,SCN-11,2027-01-16T21:28:00,Bengaluru,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0860,INC-345,SCN-11,2027-01-16T21:30:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0861,INC-345,SCN-11,2027-01-16T21:32:00,Bengaluru,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0862,INC-346,SCN-13,2027-01-16T21:49:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0863,INC-346,SCN-13,2027-01-16T21:51:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0864,INC-346,SCN-13,2027-01-16T21:53:00,Kolkata,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0865,INC-347,SCN-15,2027-01-16T22:09:00,Chennai,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0866,INC-347,SCN-15,2027-01-16T22:11:00,Chennai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0867,INC-348,SCN-05,2027-01-16T22:26:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0868,INC-349,SCN-13,2027-01-16T23:49:00,Pune,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0869,INC-349,SCN-13,2027-01-16T23:51:00,Pune,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0870,INC-349,SCN-13,2027-01-16T23:53:00,Pune,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0871,INC-350,SCN-30,2027-01-17T01:07:00,Kolkata,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0872,INC-350,SCN-30,2027-01-17T01:09:00,Kolkata,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0873,INC-351,SCN-16,2027-01-17T02:17:00,Ahmedabad,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0874,INC-351,SCN-16,2027-01-17T02:19:00,Ahmedabad,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Acknowledged
+EVT-0875,INC-351,SCN-16,2027-01-17T02:21:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0876,INC-352,SCN-01,2027-01-17T02:33:00,Pune,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Cleared
+EVT-0877,INC-352,SCN-01,2027-01-17T02:35:00,Pune,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0878,INC-352,SCN-01,2027-01-17T02:37:00,Pune,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0879,INC-353,SCN-19,2027-01-17T03:23:00,Delhi NCR,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0880,INC-353,SCN-19,2027-01-17T03:25:00,Delhi NCR,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0881,INC-353,SCN-19,2027-01-17T03:27:00,Delhi NCR,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0882,INC-354,SCN-20,2027-01-17T04:51:00,Ahmedabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Acknowledged
+EVT-0883,INC-354,SCN-20,2027-01-17T04:53:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0884,INC-355,SCN-28,2027-01-17T05:09:00,Pune,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0885,INC-355,SCN-28,2027-01-17T05:11:00,Pune,SGW-001,SGW,Bearer creation failure spike,P2,Packet Core L2,Check SGW session load and S5/S8 link status,Acknowledged
+EVT-0886,INC-356,SCN-24,2027-01-17T06:00:00,Pune,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Acknowledged
+EVT-0887,INC-356,SCN-24,2027-01-17T06:02:00,Pune,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0888,INC-357,SCN-13,2027-01-17T06:11:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0889,INC-357,SCN-13,2027-01-17T06:13:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0890,INC-357,SCN-13,2027-01-17T06:15:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0891,INC-358,SCN-13,2027-01-17T07:20:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0892,INC-358,SCN-13,2027-01-17T07:22:00,Ahmedabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0893,INC-358,SCN-13,2027-01-17T07:24:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0894,INC-359,SCN-04,2027-01-17T08:15:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Acknowledged
+EVT-0895,INC-359,SCN-04,2027-01-17T08:17:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Acknowledged
+EVT-0896,INC-359,SCN-04,2027-01-17T08:19:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0897,INC-360,SCN-07,2027-01-17T09:37:00,Pune,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Active
+EVT-0898,INC-360,SCN-07,2027-01-17T09:39:00,Pune,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0899,INC-360,SCN-07,2027-01-17T09:41:00,Pune,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0900,INC-361,SCN-05,2027-01-17T10:24:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0901,INC-362,SCN-05,2027-01-17T11:46:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0902,INC-363,SCN-30,2027-01-17T13:09:00,Kolkata,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0903,INC-363,SCN-30,2027-01-17T13:11:00,Kolkata,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Cleared
+EVT-0904,INC-364,SCN-20,2027-01-17T13:52:00,Kolkata,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0905,INC-364,SCN-20,2027-01-17T13:54:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0906,INC-365,SCN-16,2027-01-17T13:59:00,Kolkata,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Acknowledged
+EVT-0907,INC-365,SCN-16,2027-01-17T14:01:00,Kolkata,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0908,INC-365,SCN-16,2027-01-17T14:03:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Cleared
+EVT-0909,INC-366,SCN-19,2027-01-17T14:43:00,Delhi NCR,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Cleared
+EVT-0910,INC-366,SCN-19,2027-01-17T14:45:00,Delhi NCR,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0911,INC-366,SCN-19,2027-01-17T14:47:00,Delhi NCR,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0912,INC-367,SCN-24,2027-01-17T14:54:00,Ahmedabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0913,INC-367,SCN-24,2027-01-17T14:56:00,Ahmedabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Cleared
+EVT-0914,INC-368,SCN-05,2027-01-17T15:30:00,Delhi NCR,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0915,INC-369,SCN-07,2027-01-17T15:37:00,Ahmedabad,SGW-002,SGW,SGW-PGW path failure,P1,Transport + Packet Core L2,Verify GTP path and transport between SGW and PGW,Acknowledged
+EVT-0916,INC-369,SCN-07,2027-01-17T15:39:00,Ahmedabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Cleared
+EVT-0917,INC-369,SCN-07,2027-01-17T15:41:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0918,INC-370,SCN-14,2027-01-17T16:08:00,Pune,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Cleared
+EVT-0919,INC-370,SCN-14,2027-01-17T16:10:00,Pune,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0920,INC-370,SCN-14,2027-01-17T16:12:00,Pune,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0921,INC-371,SCN-17,2027-01-17T16:39:00,Kolkata,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0922,INC-371,SCN-17,2027-01-17T16:41:00,Kolkata,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Cleared
+EVT-0923,INC-372,SCN-11,2027-01-17T17:06:00,Ahmedabad,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0924,INC-372,SCN-11,2027-01-17T17:08:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0925,INC-372,SCN-11,2027-01-17T17:10:00,Ahmedabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0926,INC-373,SCN-20,2027-01-17T18:12:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0927,INC-373,SCN-20,2027-01-17T18:14:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0928,INC-374,SCN-18,2027-01-17T18:55:00,Hyderabad,SEC-001,Security,Signalling firewall anomaly detected,P2,Security Operations,Review flagged signalling patterns and source,Acknowledged
+EVT-0929,INC-374,SCN-18,2027-01-17T18:57:00,Hyderabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0930,INC-375,SCN-23,2027-01-17T19:26:00,Ahmedabad,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0931,INC-375,SCN-23,2027-01-17T19:28:00,Ahmedabad,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Cleared
+EVT-0932,INC-376,SCN-12,2027-01-17T20:42:00,Chennai,UPF-002,UPF,UPF node unreachable,P1,5G Core L2 + Transport,Check node health and management reachability,Acknowledged
+EVT-0933,INC-376,SCN-12,2027-01-17T20:44:00,Chennai,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Active
+EVT-0934,INC-376,SCN-12,2027-01-17T20:46:00,Chennai,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Cleared
+EVT-0935,INC-377,SCN-29,2027-01-17T21:37:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0936,INC-377,SCN-29,2027-01-17T21:39:00,Kolkata,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Acknowledged
+EVT-0937,INC-377,SCN-29,2027-01-17T21:41:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0938,INC-378,SCN-10,2027-01-17T21:52:00,Kolkata,SMF-001,SMF,PDU session establishment failure,P2,5G Core L2,Check SMF load and UPF availability,Cleared
+EVT-0939,INC-378,SCN-10,2027-01-17T21:54:00,Kolkata,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0940,INC-379,SCN-24,2027-01-17T22:58:00,Hyderabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Active
+EVT-0941,INC-379,SCN-24,2027-01-17T23:00:00,Hyderabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Acknowledged
+EVT-0942,INC-380,SCN-30,2027-01-18T00:14:00,Chennai,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0943,INC-380,SCN-30,2027-01-18T00:16:00,Chennai,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0944,INC-381,SCN-20,2027-01-18T01:34:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Active
+EVT-0945,INC-381,SCN-20,2027-01-18T01:36:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0946,INC-382,SCN-22,2027-01-18T02:46:00,Hyderabad,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0947,INC-382,SCN-22,2027-01-18T02:48:00,Hyderabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0948,INC-383,SCN-04,2027-01-18T03:43:00,Kolkata,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Cleared
+EVT-0949,INC-383,SCN-04,2027-01-18T03:45:00,Kolkata,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0950,INC-383,SCN-04,2027-01-18T03:47:00,Kolkata,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Active
+EVT-0951,INC-384,SCN-01,2027-01-18T04:58:00,Bengaluru,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Cleared
+EVT-0952,INC-384,SCN-01,2027-01-18T05:00:00,Bengaluru,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0953,INC-384,SCN-01,2027-01-18T05:02:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0954,INC-385,SCN-21,2027-01-18T05:28:00,Chennai,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Acknowledged
+EVT-0955,INC-385,SCN-21,2027-01-18T05:30:00,Chennai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0956,INC-386,SCN-21,2027-01-18T05:40:00,Mumbai,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Active
+EVT-0957,INC-386,SCN-21,2027-01-18T05:42:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Active
+EVT-0958,INC-387,SCN-30,2027-01-18T06:07:00,Pune,HLR-002,HLR,Subscriber data inconsistency,P3,Provisioning + Core L2,Compare HLR vs provisioning records for sample IMSIs,Active
+EVT-0959,INC-387,SCN-30,2027-01-18T06:09:00,Pune,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0960,INC-388,SCN-27,2027-01-18T07:02:00,Ahmedabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0961,INC-388,SCN-27,2027-01-18T07:04:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0962,INC-388,SCN-27,2027-01-18T07:06:00,Ahmedabad,DB-001,Platform,Subscriber database replication lag,P2,Database L2,Check replication lag trend and DB load,Active
+EVT-0963,INC-389,SCN-01,2027-01-18T07:45:00,Mumbai,MME-001,MME,Attach success rate degradation,P2,Packet Core L2,Check MME CPU/session load and S1 link status,Acknowledged
+EVT-0964,INC-389,SCN-01,2027-01-18T07:47:00,Mumbai,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Acknowledged
+EVT-0965,INC-389,SCN-01,2027-01-18T07:49:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0966,INC-390,SCN-21,2027-01-18T08:59:00,Ahmedabad,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Active
+EVT-0967,INC-390,SCN-21,2027-01-18T09:01:00,Ahmedabad,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0968,INC-391,SCN-09,2027-01-18T09:28:00,Mumbai,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Acknowledged
+EVT-0969,INC-391,SCN-09,2027-01-18T09:30:00,Mumbai,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0970,INC-391,SCN-09,2027-01-18T09:32:00,Mumbai,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Cleared
+EVT-0971,INC-392,SCN-21,2027-01-18T10:05:00,Bengaluru,MSC-002,MSC,Location update failure spike,P3,Voice Core L2,Check VLR occupancy and MAP response times,Active
+EVT-0972,INC-392,SCN-21,2027-01-18T10:07:00,Bengaluru,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Acknowledged
+EVT-0973,INC-393,SCN-26,2027-01-18T10:47:00,Hyderabad,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0974,INC-393,SCN-26,2027-01-18T10:49:00,Hyderabad,MME-002,MME,S1-MME link down,P1,Transport + Packet Core L2,Verify transport path and SCTP association state,Cleared
+EVT-0975,INC-393,SCN-26,2027-01-18T10:51:00,Hyderabad,MSC-001,MSC,Call setup success rate drop,P2,Voice Core L2,Check trunk utilisation and signalling link status,Cleared
+EVT-0976,INC-393,SCN-26,2027-01-18T10:53:00,Hyderabad,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Acknowledged
+EVT-0977,INC-393,SCN-26,2027-01-18T10:55:00,Hyderabad,PWR-001,Platform,Site power failure on battery,P2,Field Operations,Dispatch field team and check DG status,Active
+EVT-0978,INC-394,SCN-13,2027-01-18T12:17:00,Mumbai,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0979,INC-394,SCN-13,2027-01-18T12:19:00,Mumbai,IMS-002,IMS,VoLTE registration failure,P2,IMS L2,Check Cx interface and HSS response time,Active
+EVT-0980,INC-394,SCN-13,2027-01-18T12:21:00,Mumbai,HLR-001,HLR,Authentication failure spike,P2,Core Signalling L2,Check HLR DB response time and MAP link utilisation,Cleared
+EVT-0981,INC-395,SCN-11,2027-01-18T12:53:00,Delhi NCR,UPF-001,UPF,User plane throughput degradation,P2,5G Core L2,Check UPF CPU and N3/N6 interface utilisation,Acknowledged
+EVT-0982,INC-395,SCN-11,2027-01-18T12:55:00,Delhi NCR,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0983,INC-395,SCN-11,2027-01-18T12:57:00,Delhi NCR,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0984,INC-396,SCN-15,2027-01-18T13:32:00,Kolkata,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Acknowledged
+EVT-0985,INC-396,SCN-15,2027-01-18T13:34:00,Kolkata,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Active
+EVT-0986,INC-397,SCN-09,2027-01-18T15:00:00,Kolkata,AMF-002,AMF,N2 link down to gNodeB cluster,P1,Transport + 5G Core L2,Verify transport path and SCTP associations,Active
+EVT-0987,INC-397,SCN-09,2027-01-18T15:02:00,Kolkata,RAN-001,RAN,eNodeB/gNodeB outage cluster,P1,RAN + Transport L2,Confirm site power and transport status,Active
+EVT-0988,INC-397,SCN-09,2027-01-18T15:04:00,Kolkata,GEN-002,Platform,Link utilisation threshold breach,P3,Transport L2,Verify if reroute-related; check capacity headroom,Active
+EVT-0989,INC-398,SCN-15,2027-01-18T15:44:00,Bengaluru,NTP-001,Platform,NTP synchronisation loss,P3,Platform L2,Check NTP source reachability and drift values,Cleared
+EVT-0990,INC-398,SCN-15,2027-01-18T15:46:00,Bengaluru,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0991,INC-399,SCN-23,2027-01-18T16:04:00,Chennai,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Acknowledged
+EVT-0992,INC-399,SCN-23,2027-01-18T16:06:00,Chennai,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-0993,INC-400,SCN-08,2027-01-18T16:26:00,Ahmedabad,AMF-001,AMF,5G registration success degradation,P2,5G Core L2,Check AMF load N2 links and UDM response time,Active
+EVT-0994,INC-400,SCN-08,2027-01-18T16:28:00,Ahmedabad,GEN-001,Platform,Node CPU utilisation high,P3,NOC L1,Identify top processes and traffic trend,Cleared
+EVT-0995,INC-400,SCN-08,2027-01-18T16:30:00,Ahmedabad,HSS-001,HSS,Diameter Cx/S6a timeout spike,P2,Core Signalling L2,Check Diameter peer status and HSS DB response,Acknowledged
+EVT-0996,INC-401,SCN-14,2027-01-18T17:41:00,Ahmedabad,DNS-001,Platform,DNS resolution failure for core FQDNs,P2,Platform L2,Check DNS server health and recent zone changes,Active
+EVT-0997,INC-401,SCN-14,2027-01-18T17:43:00,Ahmedabad,IMS-001,IMS,SIP 503 response spike,P2,IMS L2,Check CSCF node load and DNS resolution,Active
+EVT-0998,INC-401,SCN-14,2027-01-18T17:45:00,Ahmedabad,PGW-001,PGW,GTP tunnel creation failure,P2,Packet Core L2,Check IP pool utilisation and APN configuration,Active
+EVT-0999,INC-402,SCN-17,2027-01-18T18:43:00,Kolkata,CHG-001,Charging,Online charging session failure,P2,Charging L2,Check OCS load and Gy peer status,Active
+EVT-1000,INC-402,SCN-17,2027-01-18T18:45:00,Kolkata,PGW-002,PGW,Data session drop spike,P2,Packet Core L2,Check PGW node health and Gx/Gy interface status,Active

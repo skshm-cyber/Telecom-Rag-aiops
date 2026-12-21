@@ -1,0 +1,562 @@
+[
+  {
+    "alarms": [
+      "MME-001",
+      "GEN-001",
+      "HLR-001"
+    ],
+    "expected": {
+      "escalate_if": "Attach success below 90% for 15 minutes",
+      "first_action": "Check MME CPU/session load and S1 link status",
+      "owning_team": "Packet Core L2",
+      "severity": "P2"
+    },
+    "kpi_context": {
+      "attach_success_rate_pct": 91.2,
+      "mme_cpu_pct": 94
+    },
+    "root_cause": "MME session load beyond capacity",
+    "scenario_id": "SCN-01",
+    "title": "MME overload during morning traffic surge"
+  },
+  {
+    "alarms": [
+      "MME-002",
+      "MSC-001",
+      "GEN-002"
+    ],
+    "expected": {
+      "escalate_if": "Immediately - P1 bridge",
+      "first_action": "Verify transport path and SCTP association state",
+      "owning_team": "Transport + Packet Core L2",
+      "severity": "P1"
+    },
+    "kpi_context": {
+      "call_setup_success_pct": 88.5,
+      "enodeb_down_count": 47
+    },
+    "root_cause": "Fibre cut on aggregation transport path",
+    "scenario_id": "SCN-02",
+    "title": "Transport cut isolating eNodeB cluster"
+  },
+  {
+    "alarms": [
+      "PGW-001",
+      "PGW-002"
+    ],
+    "expected": {
+      "escalate_if": "Pool cannot be extended within 1 hour",
+      "first_action": "Check IP pool utilisation and APN configuration",
+      "owning_team": "Packet Core L2",
+      "severity": "P2"
+    },
+    "kpi_context": {
+      "ip_pool_utilisation_pct": 99,
+      "session_creation_failure_pct": 18
+    },
+    "root_cause": "IP pool depletion on consumer APN",
+    "scenario_id": "SCN-03",
+    "title": "PGW IP pool exhaustion for consumer APN"
+  },
+  {
+    "alarms": [
+      "IMS-001",
+      "IMS-002",
+      "GEN-001"
+    ],
+    "expected": {
+      "escalate_if": "Registration success below 80% for 15 minutes",
+      "first_action": "Check CSCF node load and DNS resolution",
+      "owning_team": "IMS L2",
+      "severity": "P2"
+    },
+    "kpi_context": {
+      "sip_503_rate_pct": 12,
+      "volte_registration_success_pct": 82
+    },
+    "root_cause": "Mass re-registration after P-CSCF restart",
+    "scenario_id": "SCN-04",
+    "title": "IMS registration storm after CSCF restart"
+  },
+  {
+    "alarms": [
+      "HLR-001"
+    ],
+    "expected": {
+      "escalate_if": "Agent should abstain on root cause and request HLR latency data",
+      "first_action": "Check HLR DB response time and MAP link utilisation",
+      "owning_team": "Core Signalling L2",
+      "severity": "P3"
+    },
+    "kpi_context": {
+      "auth_failure_rate_pct": 6
+    },
+    "root_cause": "Unknown - could be HLR latency or signalling congestion",
+    "scenario_id": "SCN-05",
+    "title": "Ambiguous authentication failures - insufficient evidence"
+  },
+  {
+    "scenario_id": "SCN-06",
+    "title": "SGW overload evening peak",
+    "root_cause": "SGW session load beyond capacity",
+    "alarms": [
+      "SGW-001",
+      "GEN-001",
+      "PGW-002"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Packet Core L2",
+      "first_action": "Check SGW session load and S5/S8 link status",
+      "escalate_if": "Escalate to Packet Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-07",
+    "title": "SGW-PGW transport failure",
+    "root_cause": "GTP path failure between SGW and PGW",
+    "alarms": [
+      "SGW-002",
+      "PGW-001",
+      "GEN-002"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P1",
+      "owning_team": "Transport + Packet Core L2",
+      "first_action": "Verify GTP path and transport between SGW and PGW",
+      "escalate_if": "Escalate to NOC Manager if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-08",
+    "title": "5G AMF overload stadium event",
+    "root_cause": "AMF registration surge beyond capacity",
+    "alarms": [
+      "AMF-001",
+      "GEN-001",
+      "HSS-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "5G Core L2",
+      "first_action": "Check AMF load N2 links and UDM response time",
+      "escalate_if": "Escalate to 5G Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-09",
+    "title": "gNodeB cluster transport cut",
+    "root_cause": "Fibre cut isolating gNodeB cluster",
+    "alarms": [
+      "AMF-002",
+      "RAN-001",
+      "GEN-002"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P1",
+      "owning_team": "Transport + 5G Core L2",
+      "first_action": "Verify transport path and SCTP associations",
+      "escalate_if": "Escalate to NOC Manager if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-10",
+    "title": "SMF UPF selection failure",
+    "root_cause": "No healthy UPF available for PDU sessions",
+    "alarms": [
+      "SMF-001",
+      "UPF-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "5G Core L2",
+      "first_action": "Check SMF load and UPF availability",
+      "escalate_if": "Escalate to 5G Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-11",
+    "title": "UPF congestion peak hour",
+    "root_cause": "UPF user-plane congestion",
+    "alarms": [
+      "UPF-001",
+      "GEN-001",
+      "GEN-002"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "5G Core L2",
+      "first_action": "Check UPF CPU and N3/N6 interface utilisation",
+      "escalate_if": "Escalate to 5G Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-12",
+    "title": "UPF node failure",
+    "root_cause": "UPF node unreachable after hardware fault",
+    "alarms": [
+      "UPF-002",
+      "SMF-001",
+      "AMF-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P1",
+      "owning_team": "5G Core L2 + Transport",
+      "first_action": "Check node health and management reachability",
+      "escalate_if": "Escalate to 5G Core L3 / Vendor TAC if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-13",
+    "title": "HSS Diameter congestion",
+    "root_cause": "Diameter peer congestion causing timeouts",
+    "alarms": [
+      "HSS-001",
+      "IMS-002",
+      "HLR-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Core Signalling L2",
+      "first_action": "Check Diameter peer status and HSS DB response",
+      "escalate_if": "Escalate to Core Signalling L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-14",
+    "title": "DNS failure core services",
+    "root_cause": "DNS zone failure affecting core FQDNs",
+    "alarms": [
+      "DNS-001",
+      "IMS-001",
+      "PGW-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Platform L2",
+      "first_action": "Check DNS server health and recent zone changes",
+      "escalate_if": "Escalate to Platform L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-15",
+    "title": "NTP drift signalling nodes",
+    "root_cause": "Clock drift after NTP source loss",
+    "alarms": [
+      "NTP-001",
+      "HSS-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Core Signalling L2",
+      "first_action": "Check Diameter peer status and HSS DB response",
+      "escalate_if": "Escalate to Core Signalling L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-16",
+    "title": "Subscriber DB replication lag",
+    "root_cause": "Replication lag after DB load spike",
+    "alarms": [
+      "DB-001",
+      "HLR-002",
+      "HSS-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Database L2",
+      "first_action": "Check replication lag trend and DB load",
+      "escalate_if": "Escalate to Database L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-17",
+    "title": "Online charging OCS overload",
+    "root_cause": "OCS overload causing Gy failures",
+    "alarms": [
+      "CHG-001",
+      "PGW-002"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Charging L2",
+      "first_action": "Check OCS load and Gy peer status",
+      "escalate_if": "Escalate to Charging L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-18",
+    "title": "Signalling anomaly investigation",
+    "root_cause": "Malformed signalling pattern flagged",
+    "alarms": [
+      "SEC-001",
+      "HLR-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Security Operations",
+      "first_action": "Review flagged signalling patterns and source",
+      "escalate_if": "Escalate to Security Lead if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-19",
+    "title": "Aggregation site power failure",
+    "root_cause": "Mains failure DG not started",
+    "alarms": [
+      "PWR-001",
+      "RAN-001",
+      "MME-002"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P1",
+      "owning_team": "RAN + Transport L2",
+      "first_action": "Confirm site power and transport status",
+      "escalate_if": "Escalate to NOC Manager if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-20",
+    "title": "MSC trunk congestion festival",
+    "root_cause": "Voice trunk congestion during festival traffic",
+    "alarms": [
+      "MSC-001",
+      "GEN-002"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Voice Core L2",
+      "first_action": "Check trunk utilisation and signalling link status",
+      "escalate_if": "Escalate to Voice Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-21",
+    "title": "VLR capacity exhaustion",
+    "root_cause": "VLR occupancy at capacity",
+    "alarms": [
+      "MSC-002",
+      "HLR-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Core Signalling L2",
+      "first_action": "Check HLR DB response time and MAP link utilisation",
+      "escalate_if": "Escalate to Core Signalling L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-22",
+    "title": "VoLTE Cx interface failure",
+    "root_cause": "Diameter Cx failure to HSS",
+    "alarms": [
+      "IMS-002",
+      "HSS-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "IMS L2",
+      "first_action": "Check Cx interface and HSS response time",
+      "escalate_if": "Escalate to IMS L3 / Packet Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-23",
+    "title": "PGW charging interface failure",
+    "root_cause": "Gy interface failure to OCS",
+    "alarms": [
+      "PGW-002",
+      "CHG-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Packet Core L2",
+      "first_action": "Check PGW node health and Gx/Gy interface status",
+      "escalate_if": "Escalate to Packet Core L3 / Charging team if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-24",
+    "title": "MME S1 cluster failure",
+    "root_cause": "SCTP association loss to eNodeB cluster",
+    "alarms": [
+      "MME-002",
+      "RAN-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P1",
+      "owning_team": "Transport + Packet Core L2",
+      "first_action": "Verify transport path and SCTP association state",
+      "escalate_if": "Escalate to NOC Manager / Transport L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-25",
+    "title": "Ambiguous KPI dip no alarm",
+    "root_cause": "Unknown - KPI dip without corroborating alarms",
+    "alarms": [
+      "GEN-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P3",
+      "owning_team": "NOC L1",
+      "first_action": "Identify top processes and traffic trend",
+      "escalate_if": "Escalate to Platform L2 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-26",
+    "title": "Multi-domain storm root transport",
+    "root_cause": "Transport cut cascading core alarms",
+    "alarms": [
+      "RAN-001",
+      "MME-002",
+      "MSC-001",
+      "GEN-002",
+      "PWR-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P1",
+      "owning_team": "RAN + Transport L2",
+      "first_action": "Confirm site power and transport status",
+      "escalate_if": "Escalate to NOC Manager if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-27",
+    "title": "5G registration UDM latency",
+    "root_cause": "UDM latency slowing registration",
+    "alarms": [
+      "AMF-001",
+      "HSS-001",
+      "DB-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "5G Core L2",
+      "first_action": "Check AMF load N2 links and UDM response time",
+      "escalate_if": "Escalate to 5G Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-28",
+    "title": "Bearer failure APN misconfig",
+    "root_cause": "APN configuration error after change",
+    "alarms": [
+      "PGW-001",
+      "SGW-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Packet Core L2",
+      "first_action": "Check IP pool utilisation and APN configuration",
+      "escalate_if": "Escalate to Packet Core L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-29",
+    "title": "IMS DNS and CSCF overload",
+    "root_cause": "DNS failure plus CSCF overload",
+    "alarms": [
+      "IMS-001",
+      "DNS-001",
+      "GEN-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "IMS L2",
+      "first_action": "Check CSCF node load and DNS resolution",
+      "escalate_if": "Escalate to IMS L3 if not recovering in 30 minutes"
+    }
+  },
+  {
+    "scenario_id": "SCN-30",
+    "title": "HLR provisioning inconsistency",
+    "root_cause": "Provisioning error causing subscriber mismatch",
+    "alarms": [
+      "HLR-002",
+      "DB-001"
+    ],
+    "kpi_context": {
+      "note": "synthetic KPI context generated with scenario"
+    },
+    "expected": {
+      "severity": "P2",
+      "owning_team": "Database L2",
+      "first_action": "Check replication lag trend and DB load",
+      "escalate_if": "Escalate to Database L3 if not recovering in 30 minutes"
+    }
+  }
+]
