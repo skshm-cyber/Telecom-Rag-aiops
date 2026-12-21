@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telecom AIOps — Alarm to Ticket</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:20px;background:#0f172a;color:#e2e8f0}
+ h1{font-size:22px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ @media(max-width:800px){.grid{grid-template-columns:1fr}}
+ .card{background:#1e293b;border-radius:12px;padding:16px}
+ button{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:15px}
+ button:disabled{background:#475569;cursor:default}
+ input{width:64px;padding:8px;border-radius:6px;border:1px solid #475569}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{padding:6px;border-bottom:1px solid #334155;text-align:left}
+ .P1{color:#f87171;font-weight:700}.P2{color:#fbbf24;font-weight:700}.P3{color:#93c5fd;font-weight:700}
+ .field{margin:6px 0}.field b{color:#94a3b8;font-weight:600}
+ #assignBtn{background:#16a34a;font-size:17px;padding:12px 28px;margin-top:12px}
+ .log{font-size:13px;color:#cbd5e1}
+</style></head><body>
+<h1>Agentic AIOps — Telecom Incident Triage</h1>
+<p>Synthetic alarms only. Left: alarms arriving. Right: ticket auto-created — you only press <b>Assign</b>.</p>
+<div class="grid">
+ <section class="card" aria-label="Alerts interface">
+  <h2>1 · Live alerts</h2>
+  <label>Alarms in burst <input id="count" type="number" value="5" min="1" max="10"></label>
+  <button id="burstBtn">▶ Generate random burst</button>
+  <button id="singleBtn">Single alert</button>
+  <div id="alarms"><p>No alarms yet — generate a burst.</p></div>
+ </section>
+ <section class="card" aria-label="Ticket interface">
+  <h2>2 · Auto-created ticket</h2>
+  <div id="ticket"><p>Ticket will appear here automatically.</p></div>
+  <button id="assignBtn" disabled>Assign ticket</button>
+ </section>
+</div>
+<section class="card" style="margin-top:16px" aria-label="Ticket queue">
+ <h2>3 · Ticket queue</h2><div id="queue"><p>No tickets yet this session.</p></div>
+</section>
+<script>
+"use strict";
+/* Data is embedded so the demo is one self-contained file (no server, no
+   fetch failures in a viva room). Source of truth stays in ../data/. Scenario ground truth
+   (root_cause/expected/title) is stripped from this embedded copy:
+   the demo must derive everything from alarms + catalogue. */
+const DATA = {"catalogue": {"MME-001": {"alarm_code": "MME-001", "domain": "MME", "alarm_name": "Attach success rate degradation", "default_severity": "P2", "likely_causes": "MME overload; S1 interface issue; HSS latency", "owning_team": "Packet Core L2", "first_action": "Check MME CPU/session load and S1 link status", "escalate_to": "Packet Core L3 / Vendor TAC"}, "MME-002": {"alarm_code": "MME-002", "domain": "MME", "alarm_name": "S1-MME link down", "default_severity": "P1", "likely_causes": "eNodeB transport failure; SCTP association loss", "owning_team": "Transport + Packet Core L2", "first_action": "Verify transport path and SCTP association state", "escalate_to": "NOC Manager / Transport L3"}, "PGW-001": {"alarm_code": "PGW-001", "domain": "PGW", "alarm_name": "GTP tunnel creation failure", "default_severity": "P2", "likely_causes": "PGW resource exhaustion; APN config error; IP pool depletion", "owning_team": "Packet Core L2", "first_action": "Check IP pool utilisation and APN configuration", "escalate_to": "Packet Core L3"}, "PGW-002": {"alarm_code": "PGW-002", "domain": "PGW", "alarm_name": "Data session drop spike", "default_severity": "P2", "likely_causes": "PGW restart; bearer timeout; charging interface failure", "owning_team": "Packet Core L2", "first_action": "Check PGW node health and Gx/Gy interface status", "escalate_to": "Packet Core L3 / Charging team"}, "HLR-001": {"alarm_code": "HLR-001", "domain": "HLR", "alarm_name": "Authentication failure spike", "default_severity": "P2", "likely_causes": "HLR database latency; AuC sync issue; MAP signalling congestion", "owning_team": "Core Signalling L2", "first_action": "Check HLR DB response time and MAP link utilisation", "escalate_to": "Core Signalling L3"}, "HLR-002": {"alarm_code": "HLR-002", "domain": "HLR", "alarm_name": "Subscriber data inconsistency", "default_severity": "P3", "likely_causes": "Provisioning error; replication lag", "owning_team": "Provisioning + Core L2", "first_action": "Compare HLR vs provisioning records for sample IMSIs", "escalate_to": "IT Provisioning lead"}, "MSC-001": {"alarm_code": "MSC-001", "domain": "MSC", "alarm_name": "Call setup success rate drop", "default_severity": "P2", "likely_causes": "MSC overload; trunk congestion; BICC/ISUP link failure", "owning_team": "Voice Core L2", "first_action": "Check trunk utilisation and signalling link status", "escalate_to": "Voice Core L3"}, "MSC-002": {"alarm_code": "MSC-002", "domain": "MSC", "alarm_name": "Location update failure spike", "default_severity": "P3", "likely_causes": "VLR capacity; MAP congestion; HLR latency", "owning_team": "Voice Core L2", "first_action": "Check VLR occupancy and MAP response times", "escalate_to": "Core Signalling L3"}, "IMS-001": {"alarm_code": "IMS-001", "domain": "IMS", "alarm_name": "SIP 503 response spike", "default_severity": "P2", "likely_causes": "P-CSCF overload; S-CSCF registration storm; DNS failure", "owning_team": "IMS L2", "first_action": "Check CSCF node load and DNS resolution", "escalate_to": "IMS L3"}, "IMS-002": {"alarm_code": "IMS-002", "domain": "IMS", "alarm_name": "VoLTE registration failure", "default_severity": "P2", "likely_causes": "IMS APN issue; Diameter Cx interface failure; HSS latency", "owning_team": "IMS L2", "first_action": "Check Cx interface and HSS response time", "escalate_to": "IMS L3 / Packet Core L3"}, "GEN-001": {"alarm_code": "GEN-001", "domain": "Platform", "alarm_name": "Node CPU utilisation high", "default_severity": "P3", "likely_causes": "Traffic surge; runaway process; capacity limit", "owning_team": "NOC L1", "first_action": "Identify top processes and traffic trend", "escalate_to": "Platform L2"}, "GEN-002": {"alarm_code": "GEN-002", "domain": "Platform", "alarm_name": "Link utilisation threshold breach", "default_severity": "P3", "likely_causes": "Traffic growth; rerouted traffic after failure", "owning_team": "Transport L2", "first_action": "Verify if reroute-related; check capacity headroom", "escalate_to": "Capacity Planning"}, "SGW-001": {"alarm_code": "SGW-001", "domain": "SGW", "alarm_name": "Bearer creation failure spike", "default_severity": "P2", "likely_causes": "SGW resource exhaustion; S5/S8 interface issue", "owning_team": "Packet Core L2", "first_action": "Check SGW session load and S5/S8 link status", "escalate_to": "Packet Core L3"}, "SGW-002": {"alarm_code": "SGW-002", "domain": "SGW", "alarm_name": "SGW-PGW path failure", "default_severity": "P1", "likely_causes": "Transport failure; GTP path down", "owning_team": "Transport + Packet Core L2", "first_action": "Verify GTP path and transport between SGW and PGW", "escalate_to": "NOC Manager"}, "AMF-001": {"alarm_code": "AMF-001", "domain": "AMF", "alarm_name": "5G registration success degradation", "default_severity": "P2", "likely_causes": "AMF overload; N2 interface issue; UDM latency", "owning_team": "5G Core L2", "first_action": "Check AMF load N2 links and UDM response time", "escalate_to": "5G Core L3"}, "AMF-002": {"alarm_code": "AMF-002", "domain": "AMF", "alarm_name": "N2 link down to gNodeB cluster", "default_severity": "P1", "likely_causes": "Transport cut; SCTP association loss", "owning_team": "Transport + 5G Core L2", "first_action": "Verify transport path and SCTP associations", "escalate_to": "NOC Manager"}, "SMF-001": {"alarm_code": "SMF-001", "domain": "SMF", "alarm_name": "PDU session establishment failure", "default_severity": "P2", "likely_causes": "SMF overload; UPF selection failure; policy error", "owning_team": "5G Core L2", "first_action": "Check SMF load and UPF availability", "escalate_to": "5G Core L3"}, "UPF-001": {"alarm_code": "UPF-001", "domain": "UPF", "alarm_name": "User plane throughput degradation", "default_severity": "P2", "likely_causes": "UPF congestion; N3/N6 interface issue", "owning_team": "5G Core L2", "first_action": "Check UPF CPU and N3/N6 interface utilisation", "escalate_to": "5G Core L3"}, "UPF-002": {"alarm_code": "UPF-002", "domain": "UPF", "alarm_name": "UPF node unreachable", "default_severity": "P1", "likely_causes": "Node failure; transport isolation", "owning_team": "5G Core L2 + Transport", "first_action": "Check node health and management reachability", "escalate_to": "5G Core L3 / Vendor TAC"}, "HSS-001": {"alarm_code": "HSS-001", "domain": "HSS", "alarm_name": "Diameter Cx/S6a timeout spike", "default_severity": "P2", "likely_causes": "HSS database latency; Diameter peer congestion", "owning_team": "Core Signalling L2", "first_action": "Check Diameter peer status and HSS DB response", "escalate_to": "Core Signalling L3"}, "DNS-001": {"alarm_code": "DNS-001", "domain": "Platform", "alarm_name": "DNS resolution failure for core FQDNs", "default_severity": "P2", "likely_causes": "DNS server failure; zone misconfiguration", "owning_team": "Platform L2", "first_action": "Check DNS server health and recent zone changes", "escalate_to": "Platform L3"}, "NTP-001": {"alarm_code": "NTP-001", "domain": "Platform", "alarm_name": "NTP synchronisation loss", "default_severity": "P3", "likely_causes": "NTP source unreachable; clock drift", "owning_team": "Platform L2", "first_action": "Check NTP source reachability and drift values", "escalate_to": "Platform L3"}, "DB-001": {"alarm_code": "DB-001", "domain": "Platform", "alarm_name": "Subscriber database replication lag", "default_severity": "P2", "likely_causes": "Replication link congestion; DB load", "owning_team": "Database L2", "first_action": "Check replication lag trend and DB load", "escalate_to": "Database L3"}, "CHG-001": {"alarm_code": "CHG-001", "domain": "Charging", "alarm_name": "Online charging session failure", "default_severity": "P2", "likely_causes": "OCS overload; Gy interface failure", "owning_team": "Charging L2", "first_action": "Check OCS load and Gy peer status", "escalate_to": "Charging L3"}, "SEC-001": {"alarm_code": "SEC-001", "domain": "Security", "alarm_name": "Signalling firewall anomaly detected", "default_severity": "P2", "likely_causes": "Malformed signalling; possible attack pattern", "owning_team": "Security Operations", "first_action": "Review flagged signalling patterns and source", "escalate_to": "Security Lead"}, "RAN-001": {"alarm_code": "RAN-001", "domain": "RAN", "alarm_name": "eNodeB/gNodeB outage cluster", "default_severity": "P1", "likely_causes": "Transport cut; power failure at aggregation site", "owning_team": "RAN + Transport L2", "first_action": "Confirm site power and transport status", "escalate_to": "NOC Manager"}, "PWR-001": {"alarm_code": "PWR-001", "domain": "Platform", "alarm_name": "Site power failure on battery", "default_severity": "P2", "likely_causes": "Mains failure; DG not started", "owning_team": "Field Operations", "first_action": "Dispatch field team and check DG status", "escalate_to": "Field Ops Manager"}}, "scenarios": [{"alarms": ["MME-001", "GEN-001", "HLR-001"], "kpi_context": {"attach_success_rate_pct": 91.2, "mme_cpu_pct": 94}, "scenario_id": "SCN-01"}, {"alarms": ["MME-002", "MSC-001", "GEN-002"], "kpi_context": {"call_setup_success_pct": 88.5, "enodeb_down_count": 47}, "scenario_id": "SCN-02"}, {"alarms": ["PGW-001", "PGW-002"], "kpi_context": {"ip_pool_utilisation_pct": 99, "session_creation_failure_pct": 18}, "scenario_id": "SCN-03"}, {"alarms": ["IMS-001", "IMS-002", "GEN-001"], "kpi_context": {"sip_503_rate_pct": 12, "volte_registration_success_pct": 82}, "scenario_id": "SCN-04"}, {"alarms": ["HLR-001"], "kpi_context": {"auth_failure_rate_pct": 6}, "scenario_id": "SCN-05"}, {"scenario_id": "SCN-06", "alarms": ["SGW-001", "GEN-001", "PGW-002"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-07", "alarms": ["SGW-002", "PGW-001", "GEN-002"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-08", "alarms": ["AMF-001", "GEN-001", "HSS-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-09", "alarms": ["AMF-002", "RAN-001", "GEN-002"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-10", "alarms": ["SMF-001", "UPF-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-11", "alarms": ["UPF-001", "GEN-001", "GEN-002"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-12", "alarms": ["UPF-002", "SMF-001", "AMF-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-13", "alarms": ["HSS-001", "IMS-002", "HLR-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-14", "alarms": ["DNS-001", "IMS-001", "PGW-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-15", "alarms": ["NTP-001", "HSS-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-16", "alarms": ["DB-001", "HLR-002", "HSS-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-17", "alarms": ["CHG-001", "PGW-002"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-18", "alarms": ["SEC-001", "HLR-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-19", "alarms": ["PWR-001", "RAN-001", "MME-002"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-20", "alarms": ["MSC-001", "GEN-002"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-21", "alarms": ["MSC-002", "HLR-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-22", "alarms": ["IMS-002", "HSS-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-23", "alarms": ["PGW-002", "CHG-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-24", "alarms": ["MME-002", "RAN-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-25", "alarms": ["GEN-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-26", "alarms": ["RAN-001", "MME-002", "MSC-001", "GEN-002", "PWR-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-27", "alarms": ["AMF-001", "HSS-001", "DB-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-28", "alarms": ["PGW-001", "SGW-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-29", "alarms": ["IMS-001", "DNS-001", "GEN-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}, {"scenario_id": "SCN-30", "alarms": ["HLR-002", "DB-001"], "kpi_context": {"note": "synthetic KPI context generated with scenario"}}], "runbooks": {"amf-5g-registration": "# Runbook: 5G Registration Degradation (AMF-001, SMF-001, UPF-001)\nSymptoms: registration success drop, PDU session failures, throughput degradation.\nFirst checks: AMF load, N2 links, UDM/HSS latency, SMF UPF selection, UPF CPU and N3/N6 utilisation.\nOwning team: 5G Core L2. Escalate 5G Core L3 / Vendor TAC for node faults.\n", "charging-security": "# Runbook: Charging and Signalling Security (CHG-001, SEC-001)\n## Symptoms\nOnline charging session failures, Gy interface errors, signalling firewall anomaly, malformed signalling patterns.\n## First checks\nOCS load and Gy peer status for charging. For security: flagged signalling patterns, source nodes, rate vs baseline; do not block traffic without Security Lead approval.\n## Escalation\nCharging L2 / Charging L3 for OCS. Security Operations / Security Lead for signalling anomalies.\n", "hlr-hss-authentication": "# Runbook: HLR/HSS Authentication Failures (HLR-001, HSS-001)\nSymptoms: authentication failure spike, Diameter Cx/S6a timeouts, registration failures across domains.\nFirst checks: HLR/HSS database response time, MAP/Diameter peer utilisation, replication lag (DB-001).\nOwning team: Core Signalling L2. Escalate Core Signalling L3 / Database L3. If evidence ambiguous, abstain on root cause and request latency data.\n", "ims-volte-registration": "# Runbook: IMS/VoLTE Registration Failure (IMS-001, IMS-002)\nSymptoms: SIP 503 spike, VoLTE registration success drop.\nFirst checks: P-CSCF/S-CSCF load, DNS resolution (DNS-001), Diameter Cx to HSS, IMS APN health.\nOwning team: IMS L2. Escalate IMS L3; Packet Core if APN/bearer implicated.\n", "mme-attach-degradation": "# Runbook: MME Attach Success Rate Degradation (MME-001)\n\n## Symptoms\nAttach success rate below 95% sustained for 10 minutes; subscriber complaints of data session failure in a region.\n\n## First checks (Packet Core L2)\n1. MME CPU and active session count vs capacity threshold.\n2. S1-MME SCTP association state for affected eNodeBs.\n3. HSS/HLR authentication response time (rule out HLR-001 as cause).\n4. Recent changes: software, configuration, traffic reroutes.\n\n## Decision points\n- CPU above 90% with rising sessions: traffic surge/overload. Engage Packet Core L3 for load balancing or capacity action.\n- SCTP associations down for a cluster: treat as transport incident (MME-002), engage Transport, consider P1.\n- HLR latency high: hand over to Core Signalling L2 with evidence.\n\n## Escalation\nP2 by default. Escalate to P1 bridge if attach success below 90% for 15 minutes or multiple regions affected. Owning team: Packet Core L2; escalation: Packet Core L3 / Vendor TAC.\n", "msc-voice-kpi": "# Runbook: MSC Voice KPI Degradation (MSC-001, MSC-002)\nSymptoms: call setup success drop, location update failures.\nFirst checks: trunk utilisation, BICC/ISUP signalling links, VLR occupancy, MAP response to HLR.\nOwning team: Voice Core L2. Escalate Voice Core L3; Core Signalling if MAP/HLR implicated.\n", "pgw-session-failure": "# Runbook: PGW Session/Bearer Failure (PGW-001, PGW-002)\nSymptoms: GTP tunnel creation failures, data session drops, APN-specific complaints.\nFirst checks: IP pool utilisation per APN, APN configuration/recent changes, Gx/Gy charging interface, PGW node health.\nOwning team: Packet Core L2. Escalate Packet Core L3 if pool cannot be extended or node fault suspected. Charging team if Gy/OCS implicated.\n", "platform-generic": "# Runbook: Platform Generic Alarms (GEN-001, GEN-002, DNS-001, NTP-001, PWR-001)\nCPU high: identify top processes/traffic trend, NOC L1 to Platform L2.\nLink utilisation: check reroute after failure vs organic growth, Transport L2, capacity planning.\nDNS failure: Platform L2, check server health and zone changes - can cascade to IMS/PGW.\nNTP loss: Platform L2, clock drift risks signalling/correlation timestamps.\nSite power: Field Operations dispatch, DG status, P1 if aggregation site.\n", "sgw-upf-packet-core": "# Runbook: SGW / UPF Packet-Core Failures (SGW-001, SGW-002, UPF-002)\n## Symptoms\nBearer creation failure spike, SGW-PGW GTP path failure, UPF node unreachable, PDU session failures.\n## First checks\nSGW session load, S5/S8 link status, GTP path between SGW and PGW, UPF node health and management reachability, transport between nodes.\n## Escalation\nOwning team Packet Core L2 (5G Core L2 for UPF). SGW-PGW path failure and UPF unreachable are P1: engage Transport and NOC Manager, reroute sessions to healthy nodes where supported.\n", "subscriber-data-db": "# Runbook: Subscriber Data and Database (HLR-002, DB-001)\n## Symptoms\nSubscriber data inconsistency, authentication failures for a subset of IMSIs, replication lag growth.\n## First checks\nCompare HLR vs provisioning records for sample IMSIs, replication lag trend, database load, recent provisioning batches.\n## Escalation\nOwning team Provisioning + Core L2, Database L2 for replication. Escalate Database L3 / IT Provisioning lead. Abstain on root cause until sample-IMSI comparison is done.\n", "transport-cut": "# Runbook: Transport Cut / Link Down Cluster (MME-002, AMF-002, RAN-001)\nSymptoms: multiple eNodeB/gNodeB down in one geography, SCTP associations lost, call/data KPIs drop together.\nFirst checks: aggregation transport path status, site power (PWR-001), recent fibre work.\nOwning team: Transport + Packet/5G Core L2. Severity P1, open bridge immediately, engage NOC Manager and field team for fibre restoration. Do not chase individual node alarms - root cause is shared transport.\n"}};
+const REGIONS = [["Delhi NCR","DEL"],["Mumbai","MUM"],["Bengaluru","BLR"],["Hyderabad","HYD"],
+ ["Chennai","CHN"],["Kolkata","KOL"],["Pune","PUN"],["Ahmedabad","AMD"]];
+let ticketSeq = 1000, currentTicket = null; const queue = [];
+function renderQueue(){ document.getElementById("queue").innerHTML = queue.length ?
+ "<table><tr><th>Ticket</th><th>Sev</th><th>Assignment group</th><th>Status</th></tr>"+
+ queue.map(t=>"<tr><td>"+t.number+"</td><td class='"+t.severity+"'>"+t.severity+"</td><td>"+t.team+"</td><td>"+t.status+"</td></tr>").join("")+"</table>"
+ : "<p>No tickets yet this session.</p>"; }
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+/* --- Simulator: random scenario burst, or one lone alert --- */
+function makeSite(){ const [region,code]=pick(REGIONS);
+  return {region, site: code+"-AGG-"+String(1+Math.floor(Math.random()*40)).padStart(3,"0")}; }
+function burst(count){
+  const scenario = pick(DATA.scenarios);
+  let codes = [...scenario.alarms];
+  const all = Object.keys(DATA.catalogue);
+  while(codes.length < count) codes.push(pick(all));   // noise alarms, like real storms
+  return {codes: codes.slice(0,count), scenario: count===1 ? null : scenario};
+}
+function single(){ return {codes:[pick(Object.keys(DATA.catalogue))], scenario:null}; }
+
+/* --- Correlation + deterministic triage (mirrors src/aiops/) ---
+   Team/first-action come from catalogue data, never from a model guess. */
+/* Honest triage: derives only from alarms + catalogue. Scenario ground
+   truth (root_cause/expected) is never read here - evaluation only. */
+function triage(codes, scenario){
+  const worst = codes.map(c=>DATA.catalogue[c])
+                     .reduce((a,b)=> a.default_severity < b.default_severity ? a : b);
+  if(codes.length===1){
+    return {severity:worst.default_severity, team:worst.owning_team, action:worst.first_action,
+            escalation:"Escalate to "+worst.escalate_to+" if not recovering in 30 minutes",
+            cause:"Unknown — single alert, owning team to investigate",
+            confidence:"low (abstain on root cause)"}; }
+  return {severity:worst.default_severity, team:worst.owning_team, action:worst.first_action,
+          escalation:"Escalate to "+worst.escalate_to+" if not recovering in 30 minutes",
+          cause:"Probable: "+worst.likely_causes+" (from "+worst.alarm_code+" catalogue entry)",
+          confidence: codes.length>=3 ? "high" : "medium"};
+}
+/* --- RAG citation: which runbook covers these alarms (keyword match;
+   the Python BM25 version in src/aiops/rag.py is the evaluated one) --- */
+function citations(codes){
+  return Object.entries(DATA.runbooks)
+    .filter(([,text]) => codes.some(c => text.includes(c)))
+    .map(([name]) => name).slice(0,3);
+}
+/* --- Ticket builder: every field auto-selected --- */
+function buildTicket(codes, scenario, siteInfo){
+  const t = triage(codes, scenario);
+  const worst = codes.map(c=>DATA.catalogue[c])
+                     .reduce((a,b)=> a.default_severity < b.default_severity ? a : b);
+  ticketSeq++;
+  return { number:"INC"+ticketSeq, severity:t.severity,
+    title:"["+t.severity+"] "+worst.alarm_name+(codes.length>1 ? " + "+(codes.length-1)+" correlated alarm(s)" : "")+" at "+siteInfo.site,
+    site:siteInfo.site, region:siteInfo.region,
+    ci:worst.domain+"-NODE-"+siteInfo.site, team:t.team, cause:t.cause,
+    action:t.action, escalation:t.escalation, confidence:t.confidence,
+    cites:citations(codes), status:"New — awaiting assignment",
+    log:[ codes.length+" alarm(s) received and correlated into one incident"+
+          (codes.length>1 ? " (correlated burst)." : " (single alert)."),
+          "Catalogue matched owning team and first action (deterministic).",
+          "Ticket auto-created and ready for assignment." ] };
+}
+/* --- Rendering --- */
+function render(codes, scenario){
+  const siteInfo = makeSite();
+  document.getElementById("alarms").innerHTML =
+    "<p><b>"+siteInfo.site+"</b> ("+siteInfo.region+")</p><table>"+
+    "<tr><th>Time</th><th>Sev</th><th>Alarm</th><th>Team</th></tr>"+
+    codes.map((c,i)=>{ const a=DATA.catalogue[c];
+      return "<tr><td>09:"+String(14+2*i).padStart(2,"0")+"</td>"+
+        "<td class='"+a.default_severity+"'>"+a.default_severity+"</td>"+
+        "<td>"+c+" "+a.alarm_name+"</td><td>"+a.owning_team+"</td></tr>"; }).join("")+
+    "</table>";
+  currentTicket = buildTicket(codes, scenario, siteInfo);
+  queue.unshift(currentTicket); renderQueue();
+  const t = currentTicket;
+  const f = (k,v)=>"<div class='field'><b>"+k+":</b> "+v+"</div>";
+  document.getElementById("ticket").innerHTML =
+    f("Ticket",t.number+" (auto-created)")+f("Title",t.title)+
+    f("Site ID",t.site+" ("+t.region+")")+f("Service CI",t.ci)+
+    f("Assignment group",t.team)+f("Probable cause",t.cause)+
+    f("Confidence",t.confidence)+f("First action",t.action)+
+    f("Escalation",t.escalation)+
+    f("Runbook citations",t.cites.join(", ")||"none above threshold — abstained")+
+    f("Status","<span id='status'>"+t.status+"</span>")+
+    "<div class='field'><b>Work log:</b></div><ul class='log' id='log'>"+
+    t.log.map(l=>"<li>"+l+"</li>").join("")+"</ul>";
+  const btn=document.getElementById("assignBtn");
+  btn.disabled=false; btn.textContent="Assign to "+t.team;
+}
+document.getElementById("burstBtn").onclick=()=>{
+  const n=Math.max(1,Math.min(10,+document.getElementById("count").value||5));
+  const b=burst(n); render(b.codes,b.scenario); };
+document.getElementById("singleBtn").onclick=()=>{ const s=single(); render(s.codes,null); };
+/* The one human step. Idempotent: a second press does nothing. */
+document.getElementById("assignBtn").onclick=(ev)=>{
+  if(!currentTicket || currentTicket.status.startsWith("Assigned")) return;
+  currentTicket.status="Assigned to "+currentTicket.team;
+  document.getElementById("status").textContent=currentTicket.status;
+  document.getElementById("log").innerHTML +=
+    "<li>Assigned to "+currentTicket.team+" by engineer approval.</li>";
+  ev.target.disabled=true; ev.target.textContent="✓ Assigned";
+};
+
+/* --- API-first: when served by src/aiops/server.py, use the real Python
+   pipeline (embeddings + hybrid RAG + explanation). Offline file:// use
+   falls back to the embedded JS mirror above. --- */
+async function apiRender(path){
+  try{
+    const r = await fetch(path); if(!r.ok) throw new Error(r.status);
+    const d = await r.json(); const t = d.ticket;
+    document.getElementById("alarms").innerHTML =
+      "<p><b>"+t.site_id+"</b> ("+t.region+") · via Python API</p><table>"+
+      "<tr><th>Time</th><th>Sev</th><th>Alarm</th></tr>"+
+      d.alarms.map(a=>"<tr><td>"+a.timestamp+"</td><td class='"+a.severity+"'>"+a.severity+
+        "</td><td>"+a.alarm_code+" "+a.alarm_name+"</td></tr>").join("")+"</table>";
+    currentTicket = {number:t.number, team:t.assignment_group, severity:t.severity, status:t.status, api:true};
+    queue.unshift(currentTicket); renderQueue();
+    fetch("/api/tickets").then(r=>r.json()).then(d=>{ queue.length=0;
+      d.tickets.slice().reverse().forEach(x=>queue.push({number:x.number,team:x.assignment_group,severity:x.severity,status:x.status}));
+      if(queue[0]) currentTicket = {...queue[0], api:true}; renderQueue(); }).catch(()=>{});
+    const f=(k,v)=>"<div class='field'><b>"+k+":</b> "+v+"</div>";
+    document.getElementById("ticket").innerHTML =
+      f("Ticket",t.number+" (auto-created)")+f("Title",t.title)+
+      f("Site ID",t.site_id+" ("+t.region+")")+f("Service CI",t.service_ci)+
+      f("Assignment group",t.assignment_group)+f("Probable cause",t.probable_cause)+
+      f("First action",t.first_action)+f("Escalation",t.escalation)+
+      f("Runbook citations",t.citations.join(", ")||"none — abstained")+
+      f("Explanation ("+t.explanation_source+")",t.explanation)+
+      f("Status","<span id='status'>"+t.status+"</span>")+
+      "<div class='field'><b>Work log:</b></div><ul class='log' id='log'>"+
+      t.work_log.map(l=>"<li>"+l+"</li>").join("")+"</ul>";
+    const btn=document.getElementById("assignBtn");
+    btn.disabled=false; btn.textContent="Assign to "+t.assignment_group;
+    return true;
+  }catch(e){ return false; }
+}
+document.getElementById("burstBtn").onclick = async ()=>{
+  const n=Math.max(1,Math.min(10,+document.getElementById("count").value||5));
+  if(!(await apiRender("/api/burst?count="+n))){ const b=burst(n); render(b.codes,b.scenario); } };
+document.getElementById("singleBtn").onclick = async ()=>{
+  if(!(await apiRender("/api/single"))){ const s=single(); render(s.codes,null); } };
+document.getElementById("assignBtn").onclick = async (ev)=>{
+  if(!currentTicket || currentTicket.status.startsWith("Assigned")) return;
+  if(currentTicket.api){
+    try{ const r=await fetch("/api/assign",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ticket_number:currentTicket.number})});
+      const d=await r.json(); currentTicket.status=d.ticket.status;
+      document.getElementById("status").textContent=currentTicket.status;
+      document.getElementById("log").innerHTML =
+        d.ticket.work_log.map(l=>"<li>"+l+"</li>").join("");
+    }catch(e){ return; }
+  } else {
+    currentTicket.status="Assigned to "+currentTicket.team;
+    document.getElementById("status").textContent=currentTicket.status;
+    document.getElementById("log").innerHTML +=
+      "<li>Assigned to "+currentTicket.team+" by engineer approval.</li>";
+  }
+  ev.target.disabled=true; ev.target.textContent="✓ Assigned"; renderQueue();
+};
+</script></body></html>

@@ -12,6 +12,18 @@ All data is **synthetic** (real operator alarm dumps are confidential). The doma
 knowledge — alarm catalogue, team mapping, runbooks — comes from 4+ years of telecom
 core operations (MSC, MME, PGW, HLR, IMS, 5G AMF/SMF/UPF).
 
+## Live demo (free hosting)
+
+**▶ https://skshm-cyber.github.io/Telecom-Rag-aiops/**
+
+Hosted free on GitHub Pages. Pages serves static files only, so the hosted demo
+runs the self-contained JavaScript mirror of the pipeline (same catalogue,
+correlation, triage, RAG citations and ticket logic, no server needed). The full
+Python API (`src/aiops/server.py`) cannot run on Pages — run it locally or via
+Docker as below. Cloudflare Pages would work the same way for this static demo;
+GitHub Pages was chosen because the repo already lives on GitHub, so every push
+to `main` redeploys automatically at zero cost.
+
 ## Quick start
 
 ```bash
@@ -58,4 +70,4 @@ OLLAMA_HOST=http://ollama:11434 docker compose --profile llm up --build
 
 1. Neural embeddings (Chroma + nomic-embed-text) vs current LSA/BM25/hybrid.
 2. Harder evaluation: ambiguous/conflicting alarms, abstention rate, time saved.
-3. Push to GitHub once the empty repo is created + selected in the Muse app.
+3. ~~Push to GitHub~~ Done — live demo on GitHub Pages (link above).
